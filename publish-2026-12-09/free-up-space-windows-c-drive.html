@@ -1,0 +1,44 @@
+<p><img alt="Freeing up space on a Windows C drive" src="https://ilegendnow.github.io/fixloop-assets/free-up-space-c-drive.webp" style="width:100%;height:auto;border-radius:12px"/></p>
+<p>When the Windows C drive runs low on space, updates stall, apps open slowly, and Windows may refuse to install new software. The good news: most of the space is recoverable with built-in tools, without deleting anything important. Work through the ten methods below in order, starting with the safest wins.</p>
+<p>Aim to keep at least 15 to 20 percent of the drive free. Our free percentage calculator makes it easy to check how much you have reclaimed.</p>
+
+<h2>Why the C Drive Fills Up</h2>
+<p>After a major update, Windows keeps the previous version in <strong>Windows.old</strong>, often 10 to 30 gigabytes. The update cache stores downloaded files, the hibernation file reserves several gigabytes, restore points accumulate, apps build caches, and Downloads collects installers and videos. Windows provides safe ways to remove each one.</p>
+
+<h2>10 Safe Ways to Free Up Space</h2>
+<h3>1. See What Is Using Space in Storage Settings</h3>
+<p>Open <strong>Settings &gt; System &gt; Storage</strong>. Windows breaks usage down by category: apps, temporary files, documents, pictures, and system files. Click each category for details, so you target the real problem instead of guessing.</p>
+<h3>2. Turn On and Configure Storage Sense</h3>
+<p>In <strong>Settings &gt; System &gt; Storage</strong>, switch on <strong>Storage Sense</strong> and open its settings. Set it to run automatically, delete unused temporary files, and empty the Recycle Bin after 30 days. It then handles routine cleanup in the background.</p>
+<h3>3. Run Disk Cleanup, Including Windows Update Cleanup</h3>
+<p>Search for <strong>Disk Cleanup</strong> in the Start menu, choose drive C, and let it scan. Tick temporary files, thumbnails, and delivery optimization files. Then click <strong>Clean up system files</strong>, select drive C again, and tick <strong>Windows Update Cleanup</strong>. This removes superseded update files that ordinary cleanup misses, often freeing several gigabytes.</p>
+<h3>4. Delete Windows.old After an Update Is Stable</h3>
+<p>The Windows.old folder lets you roll back to the previous Windows version, so do not delete it in a hurry. Only remove it after at least 10 days, once you are sure the update works well, because deleting it removes the rollback option permanently. To remove it, run Disk Cleanup, click <strong>Clean up system files</strong>, and tick <strong>Previous Windows installation(s)</strong>. If low space is blocking an update right now, read our guide on <a href="https://fixlooptech.blogspot.com/2026/12/windows-update-stuck-downloading.html">Windows Update stuck downloading</a> before forcing anything.</p>
+<h3>5. Move Downloads and Documents to Another Drive</h3>
+<p>If you have a second drive or partition, move personal files there. Right-click <strong>Downloads</strong> or <strong>Documents</strong> in File Explorer, choose <strong>Properties &gt; Location &gt; Move</strong>, and pick the new location; Windows updates the path so apps keep working. Cloud storage also works — confirm uploads finished before deleting local copies, and shrink large photos first with our <a href="https://fixlooptech.blogspot.com/2026/12/image-size-converter.html">free image size converter</a> to save upload time.</p>
+<h3>6. Uninstall Unused Apps, Sorted by Size</h3>
+<p>Open <strong>Settings &gt; Apps &gt; Installed apps</strong> and sort by size. Uninstall finished games, trial software, and tools you no longer open — removing one 8-gigabyte game beats removing twenty small utilities. Leave anything that looks like a driver or Microsoft component.</p>
+<h3>7. Empty the Recycle Bin and Review Downloads</h3>
+<p>Deleted files still occupy space until the Recycle Bin is emptied. Check its contents, then choose <strong>Empty Recycle Bin</strong>. Next, sort Downloads by size and delete old .exe and .msi installers for apps already installed. Review first — Downloads sometimes holds the only copy of a document.</p>
+<h3>8. Reduce or Turn Off the Hibernation File</h3>
+<p>Windows reserves a file called hiberfil.sys for hibernation, which can be several gigabytes. If you never use Hibernate — most people use Sleep or Shut down — you can remove it. Right-click the Start button, open <strong>Terminal (Admin)</strong>, and run this exact command: <strong>powercfg /hibernate off</strong>. This deletes the hibernation file and disables Hibernate and Fast Startup. Sleep still works. To restore it later, run <strong>powercfg /hibernate on</strong>.</p>
+<h3>9. Limit How Much Space System Restore Uses</h3>
+<p>Restore points are valuable insurance, but they do not need unlimited space. Search for <strong>Create a restore point</strong>, open the <strong>System Protection</strong> tab, select drive C, and click <strong>Configure</strong>. Move the <strong>Max Usage</strong> slider to about 5 percent of the drive. Windows keeps the most recent restore points and deletes older ones automatically. Do not turn System Protection off completely unless you have another backup method.</p>
+<h3>10. Find Large Files With File Explorer Search</h3>
+<p>Open File Explorer, go to drive C, and type <strong>size:&gt;1GB</strong> in the search box. Windows lists every file over one gigabyte, revealing forgotten videos and old backups. Sort by size, then delete or move what you recognize. Leave anything inside the Windows or Program Files folders alone.</p>
+
+<h2>What NOT to Delete</h2>
+<p>Never delete the <strong>WinSxS</strong> folder by hand. It holds the component store Windows uses for updates and repairs, and much of its reported size is shared files counted more than once; Windows Update Cleanup is the only safe way to shrink it. Never delete files manually from <strong>System32</strong> or <strong>Program Files</strong> — the wrong file can stop Windows from starting. Avoid “registry cleaner” downloads: they free almost no space and can break working software. The same caution applies on phones: our guide for when <a href="https://fixlooptech.blogspot.com/2026/12/phone-storage-full-nothing-to-delete.html">phone storage is full but there is nothing obvious to delete</a> uses only built-in, reversible steps.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How much free space does Windows 11 need?</h3>
+<p>Windows 11 needs at least 64 gigabytes of total storage, and in practice you want 15 to 20 percent of the C drive free so updates can download, unpack, and install without failing partway through.</p>
+<h3>Is it safe to delete temporary files?</h3>
+<p>Yes. Files in the Temp folders and the categories Disk Cleanup offers are safe to remove. Windows or the app recreates them when needed. Close open apps first so files in use are skipped cleanly.</p>
+<h3>Will deleting Windows.old break anything?</h3>
+<p>No, your current Windows keeps working normally. You only lose the option to roll back to the previous version, which is why you should wait until the update has run stably for at least 10 days.</p>
+<h3>Why does the C drive fill up again after cleaning?</h3>
+<p>Updates, restore points, caches, and new downloads accumulate again. Storage Sense plus a monthly Disk Cleanup keeps growth under control. If space vanishes within days, check for a misbehaving app writing large log files.</p>
+
+<h2>The Bottom Line</h2>
+<p>Start with Storage settings, then use Storage Sense and Disk Cleanup — including Windows Update Cleanup — for the safest big wins. Remove Windows.old only when the update is stable, move personal files to another drive, and uninstall the largest unused apps. Keep your hands off WinSxS, System32, and Program Files, and your C drive will stay healthy.</p>

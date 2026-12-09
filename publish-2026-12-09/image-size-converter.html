@@ -1,0 +1,192 @@
+<p><img alt="Image size converter and dimension calculator illustration" src="https://ilegendnow.github.io/fixloop-assets/image-size-converter.webp" style="width:100%;height:auto;border-radius:12px"/></p>
+<style>.fl-tool h2{font-size:22px;margin:28px 0 8px}
+.fl-tool h3{font-size:18px;margin:18px 0 6px}
+.fl-tool .tool{border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:18px 0;background:#fafafa}
+.fl-tool label{display:block;font-size:14px;margin:10px 0 4px}
+.fl-tool input, .fl-tool select{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a}
+.fl-tool .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+@media(max-width:560px){.grid{grid-template-columns:1fr}
+.fl-tool .result{background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:12px;margin-top:14px;font-size:16px}
+.fl-tool .result b{font-size:20px}
+.fl-tool input[type=range]{padding:0}
+.fl-tool input[type=checkbox]{width:auto}
+.fl-tool .note{background:#eef5fc;border:1px solid #c9dff5;border-radius:8px;padding:12px 14px;font-size:15px}</style>
+<div class="fl-tool">
+<p>“Image too large” is one of the most common upload errors on the web — and one of the easiest to avoid once you can see the numbers. This page combines an instant KB/MB/GB converter with a dimension calculator that keeps your image’s proportions while estimating its file size in JPEG, PNG or WebP at a chosen quality.</p>
+<p>Use it before uploading anywhere with a size limit: knowing the target first means one upload instead of five failed attempts.</p>
+
+<div class="tool">
+<h3 style="margin-top:0">1) File size unit converter</h3>
+<div class="grid">
+<div>
+<label for="convValue">Value</label>
+<input type="number" id="convValue" min="0" step="any" value="2048">
+</div>
+<div>
+<label for="convFrom">From unit</label>
+<select id="convFrom">
+<option value="B">Bytes (B)</option>
+<option value="KB" selected>Kilobytes (KB)</option>
+<option value="MB">Megabytes (MB)</option>
+<option value="GB">Gigabytes (GB)</option>
+</select>
+</div>
+</div>
+<div class="result" id="convResult">—</div>
+<p style="font-size:14px;color:#555">Uses the binary convention common for files: 1 KB = 1,024 bytes, 1 MB = 1,024 KB, 1 GB = 1,024 MB.</p>
+</div>
+
+<div class="tool">
+<h3 style="margin-top:0">2) Dimension &amp; estimated file size calculator</h3>
+<div class="grid">
+<div>
+<label for="curW">Current width (px)</label>
+<input type="number" id="curW" min="1" step="1" value="1920">
+</div>
+<div>
+<label for="curH">Current height (px)</label>
+<input type="number" id="curH" min="1" step="1" value="1080">
+</div>
+<div>
+<label for="tarW">Target width (px)</label>
+<input type="number" id="tarW" min="1" step="1" value="800">
+</div>
+<div>
+<label for="tarH">Target height (px)</label>
+<input type="number" id="tarH" min="1" step="1" value="450">
+</div>
+</div>
+<label><input type="checkbox" id="lockRatio" checked> Keep aspect ratio (changing one target side updates the other)</label>
+<div class="grid">
+<div>
+<label for="format">Format</label>
+<select id="format">
+<option value="jpeg" selected>JPEG</option>
+<option value="png">PNG (lossless)</option>
+<option value="webp">WebP</option>
+</select>
+</div>
+<div>
+<label for="content">Image content</label>
+<select id="content">
+<option value="photo" selected>Photo</option>
+<option value="graphic">Graphic / logo</option>
+<option value="screenshot">Screenshot</option>
+</select>
+</div>
+</div>
+<label for="quality">Quality: <span id="qualityVal">80</span></label>
+<input type="range" id="quality" min="10" max="100" step="1" value="80">
+<div class="result" id="dimResult">—</div>
+</div>
+
+<p class="note"><strong>Your privacy:</strong> this tool never asks for your image file. You type numbers only, and every calculation runs locally in your browser. Nothing is uploaded to any server.</p>
+
+<h2>How to use these tools</h2>
+<p>For a quick conversion — a form allows “maximum 2 MB”, your photo is 3,400 KB — enter the value, pick the unit, and compare: the result always shows all four units, so no second conversion is needed.</p>
+<p>For resizing, enter the current width and height in pixels (shown in any photo app’s details view), then type the target width. With “keep aspect ratio” ticked, the matching height is calculated so the picture never stretches. Pick your export format — JPEG for photos, PNG for sharp graphics or transparency, WebP for the smallest file where supported — then move the quality slider and watch the estimate change.</p>
+
+<h2>How it works</h2>
+<p>The converter multiplies or divides by 1,024 between neighbouring units, matching how operating systems report file sizes. The dimension calculator divides target width by current width to get a scale factor, then applies it to the height — that is all “keeping the aspect ratio” means.</p>
+<p>The file-size estimate multiplies the target pixel count by an average bytes-per-pixel figure for the chosen format. JPEG and WebP estimates rise with quality, and WebP typically lands smaller than JPEG at the same visual quality. PNG is lossless, so its size depends mainly on content: flat graphics compress well, detailed photographs barely at all.</p>
+<p>Treat the estimate as a planning range, not a promise — two photos with identical dimensions can differ twofold with detail and noise. For a strict upload limit, aim near 80 percent of it, then confirm the real size after exporting.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between KB and MB?</h3>
+<p>One megabyte equals 1,024 kilobytes in the binary convention most operating systems use — so a 3 MB phone photo is about 3,072 KB.</p>
+<h3>Why is my PNG so much larger than the same image as JPEG?</h3>
+<p>PNG stores every pixel losslessly; JPEG discards detail your eye barely notices, making photo files five to ten times smaller. PNG wins for logos, text and transparency.</p>
+<h3>Does this tool resize or upload my image?</h3>
+<p>No. It only calculates numbers you type in, entirely in your browser. Use the figures in your usual photo editor, then export.</p>
+<h3>What quality setting should I use for web images?</h3>
+<p>JPEG 75–85 suits most websites: small files, hard-to-see artefacts. Go lower only when a hard limit forces it.</p>
+
+<h2>More free tools and fixes</h2>
+<p>Writing the caption to go with your image? Our <a href="https://fixlooptech.blogspot.com/2026/12/word-counter.html">word counter</a> tracks length and keyword density as you type. Setting up the upload account? Run its password through our password strength checker first. And if oversized photos filled your phone, our guide to <a href="https://fixlooptech.blogspot.com/2026/12/phone-storage-full-nothing-to-delete.html">fixing Android “storage full” errors</a> shows where the space went.</p>
+<h2>How to Hit an Upload Size Limit Without Guessing</h2>
+<p>Most upload limits fail for one of two reasons: the dimensions are larger than the site needs, or the format is wrong for the content. Work in this order. First, set the target width to what the page will actually display — 800 to 1200 pixels is plenty for most blog and product images, and 1920 pixels covers full-width banners. Second, choose the format: JPEG for photographs, WebP when the site accepts it (it is usually 25 to 35 percent smaller than JPEG at the same visual quality), and PNG only for logos, icons, and screenshots with sharp text. Third, lower quality in small steps — 80 is a good starting point for JPEG and WebP, and most people cannot see the difference between 80 and 95, while the file size difference is large.</p>
+<p>A practical target: aim for an estimated size below 80 percent of the stated limit. Estimates cannot know exactly how much detail your image contains — a photo of a forest compresses far worse than a photo of a plain wall — so the safety margin saves you a second failed upload. If your image is still too large after resizing, the honest options are a smaller width, a lower quality, or cropping out empty edges; stacking "compressors" repeatedly only degrades the picture.</p>
+<h2>KB, MB and the 1024 Question</h2>
+<p>File sizes on phones and computers use binary units: 1 KB equals 1,024 bytes, 1 MB equals 1,024 KB, and 1 GB equals 1,024 MB. Storage manufacturers sometimes advertise decimal units (1,000-based), which is why a "64 GB" phone shows less usable space than expected. This converter uses the binary convention that operating systems use for files, so its numbers match what your file manager shows. When a website states a limit like "2 MB", it almost always means the binary value too — another reason to keep the 80 percent safety margin.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Does this tool upload my image anywhere?</h3>
+<p>No. The calculator works from the numbers you type — dimensions, format, and quality. No image file is selected, uploaded, or sent anywhere; everything runs locally in your browser.</p>
+<h3>Why is my real file bigger than the estimate?</h3>
+<p>Compressed size depends on image detail. Busy photographs with fine texture (trees, crowds, fabric) compress poorly, while flat graphics compress extremely well. Treat the estimate as a planning number and keep a margin below strict limits.</p>
+<h3>JPEG, PNG or WebP — which should I choose?</h3>
+<p>JPEG for photos, WebP for photos and graphics when the destination accepts it, and PNG for logos, icons, and screenshots where crisp edges and transparency matter. PNG photos are usually many times larger than the same image as JPEG.</p>
+<h3>What width do I actually need?</h3>
+<p>Match the display size: about 800 pixels for in-article images, 1200 for product photos, and 1920 for full-width headers. Anything larger wastes upload time and storage without looking better on screen.</p>
+
+</div>
+<script>
+(function(){
+var UNITS={B:1,KB:1024,MB:1024*1024,GB:1024*1024*1024};
+function fmt(n){
+  if(!isFinite(n))return '—';
+  if(n>=100)return Math.round(n).toLocaleString('en-US');
+  if(n>=10)return n.toFixed(1);
+  if(n>0&&n<0.01)return n.toPrecision(2);
+  return n.toFixed(2);
+}
+function fmtSize(bytes){
+  if(bytes>=UNITS.GB)return fmt(bytes/UNITS.GB)+' GB';
+  if(bytes>=UNITS.MB)return fmt(bytes/UNITS.MB)+' MB';
+  if(bytes>=UNITS.KB)return fmt(bytes/UNITS.KB)+' KB';
+  return fmt(bytes)+' B';
+}
+function convert(){
+  var v=parseFloat(document.getElementById('convValue').value);
+  var from=document.getElementById('convFrom').value;
+  var out=document.getElementById('convResult');
+  if(isNaN(v)||v<0){out.textContent='Enter a value of 0 or more to see the conversion.';return;}
+  var bytes=v*UNITS[from];
+  out.innerHTML='<b>'+fmtSize(bytes)+'</b><br>'+fmt(bytes)+' B &nbsp;·&nbsp; '+fmt(bytes/UNITS.KB)+' KB &nbsp;·&nbsp; '+fmt(bytes/UNITS.MB)+' MB &nbsp;·&nbsp; '+fmt(bytes/UNITS.GB)+' GB';
+}
+function bytesPerPixel(format,quality,content){
+  var q=quality/100;
+  var bpp;
+  if(format==='jpeg')bpp=0.05+0.55*Math.pow(q,3);
+  else if(format==='webp')bpp=0.02+0.25*Math.pow(q,3);
+  else bpp=content==='photo'?1.8:(content==='screenshot'?0.7:0.35);
+  if(format!=='png'){
+    if(content==='graphic')bpp*=0.5;
+    else if(content==='screenshot')bpp*=0.7;
+  }
+  return bpp;
+}
+function dims(changed){
+  var curW=parseFloat(document.getElementById('curW').value);
+  var curH=parseFloat(document.getElementById('curH').value);
+  var tarWEl=document.getElementById('tarW'),tarHEl=document.getElementById('tarH');
+  var tarW=parseFloat(tarWEl.value),tarH=parseFloat(tarHEl.value);
+  var lock=document.getElementById('lockRatio').checked;
+  var out=document.getElementById('dimResult');
+  if(lock&&curW>0&&curH>0){
+    if(changed==='tarW'&&tarW>0){tarH=Math.max(1,Math.round(tarW*curH/curW));tarHEl.value=tarH;}
+    if(changed==='tarH'&&tarH>0){tarW=Math.max(1,Math.round(tarH*curW/curH));tarWEl.value=tarW;}
+  }
+  if(!(curW>0&&curH>0&&tarW>0&&tarH>0)){out.textContent='Enter current and target dimensions above 0 to see the estimate.';return;}
+  var format=document.getElementById('format').value;
+  var content=document.getElementById('content').value;
+  var quality=parseInt(document.getElementById('quality').value,10);
+  document.getElementById('qualityVal').textContent=quality;
+  var pixels=tarW*tarH;
+  var est=pixels*bytesPerPixel(format,quality,content);
+  var scale=(tarW/curW*100).toFixed(1);
+  var mp=(pixels/1000000).toFixed(2);
+  out.innerHTML='Target: <b>'+tarW+' × '+tarH+' px</b> ('+mp+' MP, '+scale+'% of original width)<br>Estimated file size: <b>≈ '+fmtSize(est)+'</b> ('+format.toUpperCase()+(format==='png'?', lossless':', quality '+quality)+', '+content+')<br><span style="font-size:14px;color:#555">Estimate only — real size depends on image detail. Aim below 80% of any strict upload limit.</span>';
+}
+document.getElementById('convValue').addEventListener('input',convert);
+document.getElementById('convFrom').addEventListener('change',convert);
+['curW','curH','tarW','tarH'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',function(){dims(id);});
+});
+['format','content','quality','lockRatio'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',function(){dims();});
+  document.getElementById(id).addEventListener('change',function(){dims();});
+});
+convert();dims();
+})();
+</script>

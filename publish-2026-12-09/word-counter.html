@@ -1,0 +1,118 @@
+<p><img alt="Word counter tool illustration" src="https://ilegendnow.github.io/fixloop-assets/word-counter.webp" style="width:100%;height:auto;border-radius:12px"/></p>
+<style>.fl-tool h2{font-size:22px;margin:28px 0 8px}
+.fl-tool h3{font-size:18px;margin:18px 0 6px}
+.fl-tool .tool{border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:18px 0;background:#fafafa}
+.fl-tool textarea{width:100%;min-height:180px;padding:12px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a}
+.fl-tool .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.fl-tool .stat{background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:10px;text-align:center}
+.fl-tool .stat b{display:block;font-size:22px}
+.fl-tool .stat span{font-size:13px;color:#555}
+.fl-tool button{background:#0b5cad;color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-size:15px;cursor:pointer;margin-top:10px}
+.fl-tool button:hover{background:#094a8a}
+.fl-tool table{width:100%;border-collapse:collapse;margin-top:8px;background:#fff}
+.fl-tool th, .fl-tool td{border:1px solid #e2e2e2;padding:7px 10px;text-align:left;font-size:15px}
+.fl-tool .note{background:#eef5fc;border:1px solid #c9dff5;border-radius:8px;padding:12px 14px;font-size:15px}</style>
+<div class="fl-tool">
+<p>Need to hit an exact word limit for an essay, a meta description, a social post or an application form? Paste or type your text below and this free word counter updates every number instantly as you write — words, characters with and without spaces, sentences, paragraphs, estimated reading time, and the keyword density of your five most-used meaningful words.</p>
+<p>There is nothing to install and no account to create — it works in any modern browser, on phone or desktop.</p>
+
+<div class="tool">
+<label for="text"><strong>Your text</strong></label>
+<textarea id="text" placeholder="Paste or type your text here…"></textarea>
+<div class="stats">
+<div class="stat"><b id="words">0</b><span>Words</span></div>
+<div class="stat"><b id="charsWith">0</b><span>Characters (with spaces)</span></div>
+<div class="stat"><b id="charsWithout">0</b><span>Characters (without spaces)</span></div>
+<div class="stat"><b id="sentences">0</b><span>Sentences</span></div>
+<div class="stat"><b id="paragraphs">0</b><span>Paragraphs</span></div>
+<div class="stat"><b id="reading">0 sec</b><span>Reading time</span></div>
+</div>
+<h3>Top 5 keywords</h3>
+<table>
+<thead><tr><th>Word</th><th>Count</th><th>Density</th></tr></thead>
+<tbody id="keywords"><tr><td colspan="3">Start typing to see keyword density.</td></tr></tbody>
+</table>
+<button type="button" id="clear">Clear text</button>
+</div>
+
+<p class="note"><strong>Your privacy:</strong> every calculation on this page runs locally in your browser with plain JavaScript. Your text is never uploaded, sent to a server, stored or shared. Close the tab and the text is gone.</p>
+
+<h2>How to use this word counter</h2>
+<p>Paste your draft into the box, or type directly into it. Counters refresh on every keystroke, so you can trim a paragraph and watch the count fall in real time. Writing to a character limit — a meta description or short bio? Watch “characters with spaces”, because most platforms count spaces too; use the second figure only when a form asks for characters without spaces.</p>
+<p>The keyword table ignores filler words such as “the” and “and”, then ranks the words you actually repeat — useful for checking an article stays on topic. A main-keyword density of one to two percent is typical in natural writing; much higher can read as forced.</p>
+
+<h2>How it works</h2>
+<p>Words are counted by splitting your text on whitespace, so hyphenated words and numbers each count as one word — the same convention most word processors use. Sentences are counted by their ending punctuation (full stops, question marks and exclamation marks), and paragraphs by line breaks. Reading time assumes an average adult reading speed of 200 words per minute, shown in seconds for short texts and in minutes and seconds for longer ones.</p>
+<p>One caveat: abbreviations such as “e.g.” contain full stops, so the sentence count can run slightly high in academic text. Word and character counts — the figures limits are almost always based on — are exact. And because the counter is a small script inside this page, it keeps working offline once loaded; your draft never leaves your screen.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Does this word counter upload my text anywhere?</h3>
+<p>No. All counting happens locally in your browser. Nothing you type or paste is transmitted, stored or logged by this tool.</p>
+<h3>How accurate is the word count?</h3>
+<p>Word and character counts are exact for standard text, matching Word and Google Docs. Sentence counts can be slightly off when abbreviations appear.</p>
+<h3>What reading speed is the reading time based on?</h3>
+<p>200 words per minute, a standard average for adult silent reading. Dense technical text takes longer — treat it as a guide.</p>
+<h3>Why are some common words missing from the keyword table?</h3>
+<p>Words like “the”, “is” and “and” appear in almost every text, so they tell you nothing about your topic. The table filters them out and ranks the meaningful words instead.</p>
+
+<h2>More free tools and fixes</h2>
+<p>Preparing images for the same article? Try our <a href="https://fixlooptech.blogspot.com/2026/12/image-size-converter.html">image size converter and dimension calculator</a> to check file sizes before uploading. Creating an account for your new site? Check the password first with our password strength checker. And if your phone keeps complaining that storage is full while you work, our guide to <a href="https://fixlooptech.blogspot.com/2026/12/phone-storage-full-nothing-to-delete.html">fixing “storage full” on Android when there is nothing to delete</a> walks through the real causes step by step.</p>
+<h2>How Writers and Students Use a Word Counter</h2>
+<p>Word limits are everywhere: essays, product descriptions, social posts, grant applications, and meta descriptions all have ceilings that are easy to overshoot while drafting. Counting as you write — instead of trimming in a panic at the end — keeps the editing honest. A reliable workflow is to draft freely first, then check the count, then cut the weakest sentences rather than shaving words randomly. If you are 10 percent over, deleting one padded paragraph usually beats deleting adjectives everywhere.</p>
+<p>The extra numbers matter too. Reading time (estimated here at 200 words per minute, a typical adult pace) tells you whether a post is a two-minute skim or a ten-minute commitment, which helps you place headings and summaries. Sentence and paragraph counts expose rhythm problems: an average sentence length above 25 words usually reads as dense, and paragraphs longer than six or seven sentences tend to lose mobile readers. Keyword density shows which terms you repeat most — useful both for SEO checks and for spotting accidental repetition of the same word in every paragraph.</p>
+<h2>Word Counts for Common Formats</h2>
+<p>As rough guides: a product description works at 50 to 150 words, a social caption at 20 to 40, a blog introduction at 80 to 120, and a full how-to article at 900 to 1,500. Academic assignments state their own limits — and markers do check. Character counts matter where platforms enforce them: search snippets, ad headlines, and social posts are limited by characters, not words, which is why this tool shows characters both with and without spaces.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is my text uploaded or stored anywhere?</h3>
+<p>No. Counting happens entirely in your browser as you type. Nothing is sent to a server, saved, or shared — you can disconnect from the internet and the tool keeps working.</p>
+<h3>How is reading time calculated?</h3>
+<p>Reading time uses 200 words per minute, a widely used average for adult readers. Technical or dense text reads slower, so treat the figure as a planning estimate rather than a promise.</p>
+<h3>What counts as a word?</h3>
+<p>Any sequence of characters separated by spaces counts as one word, so hyphenated compounds like "well-known" count once and numbers count as words. This matches how most word processors count.</p>
+<h3>What is keyword density and why does it matter?</h3>
+<p>Keyword density is how often a word appears as a percentage of total words. Writers use it to check that a topic term appears enough to be clear without sounding forced; very high density usually signals repetitive writing.</p>
+
+</div>
+<script>
+(function(){
+var STOP={the:1,a:1,an:1,and:1,or:1,but:1,if:1,then:1,else:1,of:1,at:1,by:1,for:1,with:1,about:1,into:1,through:1,after:1,over:1,between:1,out:1,against:1,during:1,without:1,before:1,under:1,around:1,among:1,is:1,am:1,are:1,was:1,were:1,be:1,been:1,being:1,have:1,has:1,had:1,do:1,does:1,did:1,will:1,would:1,shall:1,should:1,can:1,could:1,may:1,might:1,must:1,i:1,you:1,he:1,she:1,it:1,we:1,they:1,this:1,that:1,these:1,those:1,my:1,your:1,his:1,her:1,its:1,our:1,their:1,to:1,in:1,on:1,as:1,not:1,no:1,so:1,too:1,very:1,just:1};
+var ta=document.getElementById('text');
+function fmtTime(words){
+  if(words===0)return '0 sec';
+  var sec=Math.round(words/200*60);
+  if(sec<60)return sec+' sec';
+  var m=Math.floor(sec/60),s=sec%60;
+  return s===0?m+' min':m+' min '+s+' sec';
+}
+function update(){
+  var text=ta.value;
+  var trimmed=text.trim();
+  var words=trimmed?trimmed.split(/\s+/).filter(Boolean):[];
+  var wc=words.length;
+  var sentences=trimmed?trimmed.split(/[.!?]+/).filter(function(s){return s.trim().length>0;}).length:0;
+  var paragraphs=trimmed?trimmed.split(/\n+/).filter(function(p){return p.trim().length>0;}).length:0;
+  document.getElementById('words').textContent=wc;
+  document.getElementById('charsWith').textContent=text.length;
+  document.getElementById('charsWithout').textContent=text.replace(/\s/g,'').length;
+  document.getElementById('sentences').textContent=sentences;
+  document.getElementById('paragraphs').textContent=paragraphs;
+  document.getElementById('reading').textContent=fmtTime(wc);
+  var freq={};
+  words.forEach(function(w){
+    var k=w.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'');
+    if(!k||STOP[k])return;
+    freq[k]=(freq[k]||0)+1;
+  });
+  var top=Object.keys(freq).map(function(k){return [k,freq[k]];}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);}).slice(0,5);
+  var tbody=document.getElementById('keywords');
+  if(!top.length){tbody.innerHTML='<tr><td colspan="3">Start typing to see keyword density.</td></tr>';return;}
+  tbody.innerHTML=top.map(function(e){
+    var d=wc?(e[1]/wc*100):0;
+    return '<tr><td>'+e[0].replace(/</g,'&lt;')+'</td><td>'+e[1]+'</td><td>'+d.toFixed(2)+'%</td></tr>';
+  }).join('');
+}
+ta.addEventListener('input',update);
+document.getElementById('clear').addEventListener('click',function(){ta.value='';update();ta.focus();});
+update();
+})();
+</script>
