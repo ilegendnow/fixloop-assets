@@ -1,0 +1,269 @@
+<p><img alt="A video camera and editing screen, representing converting a video to another format" src="https://ilegendnow.github.io/fixloop-assets/real/video-converter.jpg" style="width:100%;height:auto;border-radius:12px"/></p>
+<style>.fl-tool h2{font-size:22px;margin:28px 0 8px}
+.fl-tool h3{font-size:18px;margin:18px 0 6px}
+.fl-tool .tool{border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:18px 0;background:#fafafa}
+.fl-tool .tool-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.fl-tool .tool-head h3{margin:0}
+.fl-tool .tool-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#0ea5e9);flex:none;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.fl-tool label{display:block;font-size:14px;margin:10px 0 4px}
+.fl-tool textarea,.fl-tool input[type=text],.fl-tool input[type=number],.fl-tool input[type=file]{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;box-sizing:border-box}
+.fl-tool select{padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;max-width:100%}
+.fl-tool button{padding:9px 16px;border:1px solid #2563eb;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-size:15px;cursor:pointer;margin:6px 6px 0 0}
+.fl-tool button.secondary{background:#fff;color:#2563eb}
+.fl-tool button:disabled{opacity:.55;cursor:not-allowed}
+.fl-tool .status{border-radius:8px;padding:12px;margin-top:14px;font-size:15px;background:#fff;border:1px solid #e2e2e2}
+.fl-tool .status.ok{border-color:#9ed3a6;background:#eef8f0}
+.fl-tool .status.err{border-color:#e5a3a3;background:#fdf0f0}
+.fl-tool .status.warn{border-color:#e8cf8a;background:#fdf8e7}
+.fl-tool .note{background:#eef5fc;border:1px solid #c9dff5;border-radius:8px;padding:12px 14px;font-size:15px}
+.fl-tool .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.fl-tool .grid2{grid-template-columns:1fr}}
+.fl-tool .filemeta{font-size:14px;color:#444;margin-top:8px;word-break:break-all}
+.fl-tool .progresswrap{display:none;height:14px;background:#e5e9f0;border-radius:7px;margin-top:12px;overflow:hidden}
+.fl-tool .progressbar{height:100%;width:0%;background:#2563eb;border-radius:7px;transition:width .3s}
+.fl-tool .logline{font-size:12px;color:#777;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-tool .result{display:none;margin-top:16px}
+.fl-tool .result video{width:100%;max-height:420px;background:#000;border-radius:8px}
+.fl-tool .result audio{width:100%}
+.fl-tool .sizes{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.fl-tool .sizecard{flex:1;min-width:130px;background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:10px;text-align:center}
+.fl-tool .sizecard .v{font-size:20px;font-weight:bold;color:#2563eb}
+.fl-tool .sizecard .k{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.4px}
+.fl-tool .dl-link{display:inline-block;padding:10px 18px;border-radius:8px;background:#16a34a;color:#fff;font-size:15px;text-decoration:none;margin-top:6px}
+.fl-tool .hint{font-size:13px;color:#666;margin-top:4px}</style>
+<div class="fl-tool">
+<p>Convert a video to MP4, WebM, MOV or MKV - or extract just its audio as MP3 or WAV - directly in your browser. No uploads, no installs, no watermarks: pick a file, choose the format you need, and download the converted result.</p>
+
+<div class="tool">
+<div class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><h3>Video converter</h3></div>
+<label for="vvFile">Choose a video file</label>
+<input id="vvFile" type="file" accept="video/*,.mkv,.mov,.webm,.avi,.mp4,.m4v,.3gp,.wmv,.flv,.ts,.mpg,.mpeg"/>
+<div class="filemeta" id="vvMeta"></div>
+<label for="vvFormat">Convert to</label>
+<select id="vvFormat">
+<option value="mp4" selected>MP4 - plays everywhere (phones, WhatsApp, TVs)</option>
+<option value="webm">WebM - small files for websites</option>
+<option value="mov">MOV - for Apple devices and editors</option>
+<option value="mkv">MKV - flexible container for players like VLC</option>
+<option value="mp3">MP3 - audio only (extract the sound)</option>
+<option value="wav">WAV - audio only, uncompressed (for editing)</option>
+</select>
+<div class="hint" id="vvFormatHint">MP4 with H.264 video and AAC audio is the safest choice for sharing.</div>
+<div>
+<button id="vvRun" type="button" disabled>Convert video</button>
+</div>
+<div class="hint">First use downloads the video engine (about 25 MB, once). Processing happens on your device; nothing is uploaded.</div>
+<div class="progresswrap" id="vvProgressWrap"><div class="progressbar" id="vvProgressBar"></div></div>
+<div class="logline" id="vvLog"></div>
+<div class="status" id="vvStatus">Choose a video above to get started. MP4, MOV, WebM, MKV, AVI and most phone videos work.</div>
+<div class="result" id="vvResult">
+<h3>Your converted file</h3>
+<div class="sizes">
+<div class="sizecard"><div class="v" id="vvBefore">-</div><div class="k">Original size</div></div>
+<div class="sizecard"><div class="v" id="vvAfter">-</div><div class="k">Converted size</div></div>
+<div class="sizecard"><div class="v" id="vvOutFormat">-</div><div class="k">New format</div></div>
+</div>
+<video id="vvPreview" controls playsinline></video>
+<audio id="vvAudioPreview" controls style="display:none"></audio>
+<div><a class="dl-link" id="vvDownload" href="#" download="converted.mp4">Download converted file</a></div>
+</div>
+</div>
+
+<h2>How to use it</h2>
+<p><strong>Short answer:</strong> choose your video, pick the format you need (MP4 for sharing, MP3 to keep only the sound), press Convert video, then preview and download.</p>
+<h3>Steps</h3>
+<ol>
+<li>Tap <em>Choose a video file</em> and pick the video. Its name, size, duration and resolution appear under the picker.</li>
+<li>Choose the output format. Pick MP4 if a phone, TV, or app refuses to play your file; WebM for embedding on a website; MOV for Apple editing apps; MKV for flexible playback in VLC.</li>
+<li>To keep only the sound - a lecture, a song, a voice note from a video - choose MP3 for a small file or WAV if you plan to edit the audio further.</li>
+<li>Press <em>Convert video</em> and keep the tab open. The progress bar shows how far along it is; long videos take a few minutes on phones.</li>
+<li>Preview the converted file, confirm it plays with sound, and download it.</li>
+</ol>
+<h3>How to verify it worked</h3>
+<p>Play the preview above the download button from the start and scrub to the middle: picture and sound should both be present (for MP3 and WAV, only sound - that is the point). Check the size cards: the converted size and new format should match what you picked. After downloading, open the file in the app or device that rejected the original - that is the real test. If the original video had no audio track and you chose MP3 or WAV, the conversion will fail with a clear message instead of producing a silent file.</p>
+<h3>Example</h3>
+<p>A screen recording saved as MKV will not upload to a course platform that only accepts MP4. Converting it to MP4 here takes a couple of minutes, and the upload goes through on the first try. The same tool turns a recorded lecture video into an MP3 for listening on the bus.</p>
+<h3>Limits</h3>
+<p>Converting re-encodes the video, so quality is set to a good all-round level rather than bit-perfect; if you need the file smaller above all else, use a compressor instead. WebM conversion is slower than MP4 in a browser, so long videos to WebM can take a while. Very large files are heavy work for a browser: files over 200 MB may be slow or run out of memory on weaker phones, and this tool stops at 500 MB. Some rare codecs (for example, certain professional camera formats) cannot be read by the in-browser engine; if conversion fails, try the file in a desktop converter. Subtitle tracks and extra audio tracks are not carried over - the main picture and sound are converted.</p>
+<div class="note"><strong>Privacy:</strong> your video is converted entirely on your device by an engine that runs inside this page. The file is never uploaded, stored, or shared. The only download is the 25 MB engine itself, fetched once from a public CDN on first use.</div>
+<h3>Related guides</h3>
+<ul>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/subtitle-editor-edit-and-fix-srt.html">Subtitle editor - edit and fix SRT files</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/image-size-converter.html">Image size converter - resize images to exact dimensions</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/youtube-thumbnail-maker-create-1280x720.html">YouTube thumbnail maker - create 1280x720 thumbnails</a></li>
+</ul>
+<p><em>Last updated: December 10, 2026.</em></p>
+</div>
+<script>
+(function(){
+/*PURE-BEGIN*/
+function vvFormatSize(bytes){
+var n=Number(bytes);
+if(!isFinite(n)||n<0)return '0 B';
+if(n<1024)return Math.round(n)+' B';
+var units=['KB','MB','GB'];
+var v=n/1024;
+for(var i=0;i<units.length;i++){
+if(v<1024||i===units.length-1){
+return (v>=100?Math.round(v):v.toFixed(1))+' '+units[i];
+}
+v=v/1024;
+}
+return Math.round(v)+' GB';
+}
+function vvCheckSize(bytes){
+var n=Number(bytes);
+if(!isFinite(n)||n<=0)return {ok:false,warn:false,message:'That file looks empty. Choose a different video.'};
+if(n>500*1024*1024)return {ok:false,warn:false,message:'This video is over 500 MB ('+vvFormatSize(n)+'), which is more than a browser can safely process. Trim it into smaller parts or convert it on a computer first.'};
+if(n>200*1024*1024)return {ok:true,warn:true,message:'Heads up: this video is '+vvFormatSize(n)+'. Files over 200 MB can be slow and may run out of memory on weaker phones. It will still try - keep this tab open and be patient.'};
+return {ok:true,warn:false,message:''};
+}
+function vvSafeExt(name){
+var m=String(name||'').toLowerCase().match(/\.([a-z0-9]{2,5})$/);
+var ext=m?m[1]:'mp4';
+var allowed=['mp4','mov','webm','mkv','avi','m4v','3gp','wmv','flv','ts','mpg','mpeg','ogv'];
+return allowed.indexOf(ext)>=0?ext:'mp4';
+}
+function vvExt(fmt){
+var f=String(fmt||'mp4').toLowerCase();
+var allowed=['mp4','webm','mov','mkv','mp3','wav'];
+return allowed.indexOf(f)>=0?f:'mp4';
+}
+function vvMime(fmt){
+var map={mp4:'video/mp4',webm:'video/webm',mov:'video/quicktime',mkv:'video/x-matroska',mp3:'audio/mpeg',wav:'audio/wav'};
+return map[vvExt(fmt)];
+}
+function vvIsAudio(fmt){
+var f=vvExt(fmt);
+return f==='mp3'||f==='wav';
+}
+function vvBuildArgs(fmt,inputName,outputName){
+var f=vvExt(fmt);
+var input=inputName||'in.mp4';
+var output=outputName||('out.'+f);
+if(f==='mp3')return ['-i',input,'-vn','-c:a','libmp3lame','-b:a','192k',output];
+if(f==='wav')return ['-i',input,'-vn','-c:a','pcm_s16le',output];
+if(f==='webm')return ['-i',input,'-c:v','libvpx','-crf','32','-b:v','0','-c:a','libvorbis','-b:a','128k',output];
+var args=['-i',input,'-c:v','libx264','-crf','23','-preset','medium','-c:a','aac','-b:a','128k'];
+if(f==='mp4'||f==='mov')args.push('-movflags','+faststart');
+args.push(output);
+return args;
+}
+/*PURE-END*/
+function el(id){return document.getElementById(id);}
+var fileInput=el('vvFile'),runBtn=el('vvRun'),statusEl=el('vvStatus'),metaEl=el('vvMeta');
+var formatSel=el('vvFormat'),formatHint=el('vvFormatHint');
+var progressWrap=el('vvProgressWrap'),progressBar=el('vvProgressBar'),logEl=el('vvLog');
+var resultEl=el('vvResult'),preview=el('vvPreview'),audioPreview=el('vvAudioPreview'),downloadLink=el('vvDownload');
+var currentFile=null,objectUrls=[];
+var HINTS={
+mp4:'MP4 with H.264 video and AAC audio is the safest choice for sharing.',
+webm:'WebM makes small files for websites, but conversion is slower than MP4.',
+mov:'MOV suits Apple devices and editors like iMovie and Final Cut.',
+mkv:'MKV is a flexible container that players like VLC handle well.',
+mp3:'MP3 keeps only the sound - ideal for lectures, songs and voice notes.',
+wav:'WAV keeps only the sound, uncompressed - best if you will edit the audio.'
+};
+function setStatus(kind,msg){statusEl.className='status'+(kind?' '+kind:'');statusEl.textContent=msg;}
+function setProgress(pct){
+progressWrap.style.display='block';
+var p=Math.max(0,Math.min(100,Math.round(pct||0)));
+progressBar.style.width=p+'%';
+}
+function hideProgress(){progressWrap.style.display='none';progressBar.style.width='0%';logEl.textContent='';}
+function formatDuration(sec){
+if(!isFinite(sec)||sec<0)return '';
+var s=Math.round(sec),m=Math.floor(s/60),r=s%60;
+return m+':'+(r<10?'0':'')+r;
+}
+function revokeUrls(){objectUrls.forEach(function(u){try{URL.revokeObjectURL(u);}catch(e){}});objectUrls=[];}
+function describeFile(f){
+metaEl.textContent='Selected: '+f.name+' - '+vvFormatSize(f.size)+' (reading video details...)';
+var url=URL.createObjectURL(f);objectUrls.push(url);
+var probe=document.createElement('video');
+probe.preload='metadata';probe.muted=true;
+probe.onloadedmetadata=function(){
+var extra='';
+if(isFinite(probe.duration)&&probe.duration>0)extra+=' - duration '+formatDuration(probe.duration);
+if(probe.videoWidth)extra+=' - '+probe.videoWidth+'x'+probe.videoHeight;
+metaEl.textContent='Selected: '+f.name+' - '+vvFormatSize(f.size)+extra;
+URL.revokeObjectURL(url);
+};
+probe.onerror=function(){metaEl.textContent='Selected: '+f.name+' - '+vvFormatSize(f.size)+' (preview details unavailable, conversion can still try)';URL.revokeObjectURL(url);};
+probe.src=url;
+}
+formatSel.addEventListener('change',function(){formatHint.textContent=HINTS[vvExt(formatSel.value)]||'';});
+fileInput.addEventListener('change',function(){
+revokeUrls();
+resultEl.style.display='none';preview.removeAttribute('src');preview.load();audioPreview.removeAttribute('src');audioPreview.load();
+var f=fileInput.files&&fileInput.files[0];
+currentFile=f||null;
+if(!f){metaEl.textContent='';runBtn.disabled=true;setStatus('','Choose a video above to get started. MP4, MOV, WebM, MKV, AVI and most phone videos work.');return;}
+describeFile(f);
+var check=vvCheckSize(f.size);
+if(!check.ok){runBtn.disabled=true;setStatus('err',check.message);return;}
+runBtn.disabled=false;
+if(check.warn)setStatus('warn',check.message);
+else setStatus('ok','Video ready. Pick the output format and press Convert video.');
+});
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src));};document.head.appendChild(s);});}
+async function getFFmpeg(onProgress,onLog){
+if(window.__flFF)return window.__flFF;
+await loadScript('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js');
+await loadScript('https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js');
+var FFmpeg=window.FFmpegWASM.FFmpeg;var toBlobURL=window.FFmpegUtil.toBlobURL;
+var ff=new FFmpeg();
+ff.on('progress',function(e){if(onProgress)onProgress(e.progress);});
+ff.on('log',function(e){if(onLog)onLog(e.message);});
+await ff.load({coreURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm','application/wasm')});
+window.__flFF=ff;return ff;
+}
+runBtn.addEventListener('click',async function(){
+if(!currentFile){setStatus('err','Choose a video first.');return;}
+var check=vvCheckSize(currentFile.size);
+if(!check.ok){setStatus('err',check.message);return;}
+var fmt=vvExt(formatSel.value);
+runBtn.disabled=true;fileInput.disabled=true;formatSel.disabled=true;
+resultEl.style.display='none';
+setProgress(0);
+setStatus('','Loading the video engine (about 25 MB on first use, cached after that)...');
+var ff=null,inName='in.'+vvSafeExt(currentFile.name),outName='out.'+fmt;
+try{
+ff=await getFFmpeg(function(p){setProgress((p||0)*100);},function(msg){logEl.textContent=msg;});
+setStatus('','Converting to '+fmt.toUpperCase()+' on your device - keep this tab open. Large videos can take a few minutes.');
+await ff.writeFile(inName,await window.FFmpegUtil.fetchFile(currentFile));
+var code=await ff.exec(vvBuildArgs(fmt,inName,outName));
+if(code!==0){
+if(vvIsAudio(fmt))throw new Error('Conversion failed (exit code '+code+'). The most common cause: this video has no audio track to extract. If it does have sound, its codec may not be readable here - try MP4 output instead.');
+throw new Error('The video engine could not convert this file (exit code '+code+'). It may use a codec this browser tool cannot read. Try MP4 output, or use a different file.');
+}
+var data=await ff.readFile(outName);
+if(!data||!data.length)throw new Error('Conversion finished but produced an empty file. Try MP4 output, or a different source file.');
+var blob=new Blob([data.buffer],{type:vvMime(fmt)});
+var url=URL.createObjectURL(blob);objectUrls.push(url);
+if(vvIsAudio(fmt)){
+preview.style.display='none';preview.removeAttribute('src');
+audioPreview.style.display='block';audioPreview.src=url;
+}else{
+audioPreview.style.display='none';audioPreview.removeAttribute('src');
+preview.style.display='block';preview.src=url;
+}
+var base=currentFile.name.replace(/\.[^.]+$/,'')||'video';
+downloadLink.href=url;downloadLink.download=base+'.'+fmt;
+downloadLink.textContent='Download '+fmt.toUpperCase()+' file';
+el('vvBefore').textContent=vvFormatSize(currentFile.size);
+el('vvAfter').textContent=vvFormatSize(blob.size);
+el('vvOutFormat').textContent=fmt.toUpperCase();
+resultEl.style.display='block';
+setProgress(100);
+setStatus('ok','Done. Your '+fmt.toUpperCase()+' file is ready ('+vvFormatSize(blob.size)+'). Preview it above, then download.');
+}catch(err){
+setStatus('err','Conversion failed: '+((err&&err.message)?err.message:'unknown error')+' Your original file is untouched. Check your connection for the first-run engine download, then try again.');
+}finally{
+if(ff){try{await ff.deleteFile(inName);}catch(e){}try{await ff.deleteFile(outName);}catch(e){}}
+runBtn.disabled=false;fileInput.disabled=false;formatSel.disabled=false;
+setTimeout(hideProgress,1500);
+}
+});
+})();
+</script>

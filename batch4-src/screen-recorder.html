@@ -1,0 +1,308 @@
+<p><img alt="A laptop screen being recorded for a tutorial" src="https://ilegendnow.github.io/fixloop-assets/real/screen-recorder.jpg" style="width:100%;height:auto;border-radius:12px"/></p>
+<style>.fl-tool h2{font-size:22px;margin:28px 0 8px}
+.fl-tool h3{font-size:18px;margin:18px 0 6px}
+.fl-tool .tool{border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:18px 0;background:#fafafa}
+.fl-tool .tool-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.fl-tool .tool-head h3{margin:0}
+.fl-tool .tool-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#0ea5e9);flex:none;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.fl-tool label{display:block;font-size:14px;margin:10px 0 4px}
+.fl-tool textarea,.fl-tool input[type=text],.fl-tool input[type=number],.fl-tool input[type=file]{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;box-sizing:border-box}
+.fl-tool select{padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;max-width:100%}
+.fl-tool button{padding:9px 16px;border:1px solid #2563eb;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-size:15px;cursor:pointer;margin:6px 6px 0 0}
+.fl-tool button.secondary{background:#fff;color:#2563eb}
+.fl-tool button.danger{background:#fff;color:#b91c1c;border-color:#b91c1c}
+.fl-tool button.small{padding:5px 10px;font-size:13px;margin:3px 3px 0 0}
+.fl-tool button:disabled{opacity:.5;cursor:not-allowed}
+.fl-tool .status{border-radius:8px;padding:12px;margin-top:14px;font-size:15px;background:#fff;border:1px solid #e2e2e2}
+.fl-tool .status.ok{border-color:#9ed3a6;background:#eef8f0}
+.fl-tool .status.err{border-color:#e5a3a3;background:#fdf0f0}
+.fl-tool .note{background:#eef5fc;border:1px solid #c9dff5;border-radius:8px;padding:12px 14px;font-size:15px}
+.fl-tool .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.fl-tool .grid2{grid-template-columns:1fr}}
+.fl-tool .sr-check{display:flex;align-items:flex-start;gap:8px;font-size:15px;margin:10px 0 4px}
+.fl-tool .sr-check input{width:18px;height:18px;margin-top:2px;flex:none}
+.fl-tool .sr-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.fl-tool .sr-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#bbb;flex:none}
+.fl-tool .sr-dot.live{background:#dc2626;animation:srPulse 1.2s ease-in-out infinite}
+.fl-tool .sr-dot.paused{background:#f59e0b}
+@keyframes srPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.fl-tool .sr-timer{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:#1a1a1a}
+.fl-tool .sr-state{font-size:14px;color:#555}
+.fl-tool .sr-video{width:100%;height:auto;border-radius:10px;background:#111;margin-top:12px;display:block}
+.fl-tool .sr-meta{font-size:14px;color:#444;margin-top:8px}
+.fl-tool .sr-dl{display:inline-block;padding:9px 16px;border:1px solid #2563eb;border-radius:8px;background:#2563eb;color:#fff;font-size:15px;text-decoration:none;margin-top:10px}
+.fl-tool .sr-dl[aria-disabled="true"]{opacity:.5;pointer-events:none}</style>
+<div class="fl-tool">
+<p>Record your screen, a window, or a browser tab right from this page - no installs and no sign-up. Add your microphone narration if you want, pause and resume while you work, then preview the recording and download it as a video file. Everything is captured and saved on your device.</p>
+
+<div class="tool">
+<div class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><circle cx="12" cy="10.5" r="3"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Screen recorder</h3></div>
+
+<label class="sr-check" for="srMic"><input id="srMic" type="checkbox"/> <span><strong>Include my microphone</strong> - record narration along with the screen. Your browser will ask for microphone permission.</span></label>
+<label class="sr-check" for="srSysAudio"><input id="srSysAudio" type="checkbox" checked/> <span><strong>Include tab / system audio</strong> - when the share picker offers it, tick "Share tab audio" or "Share system audio" there too. Availability depends on what you share.</span></label>
+
+<div class="sr-bar">
+<span class="sr-dot" id="srDot" aria-hidden="true"></span>
+<span class="sr-timer" id="srTimer">00:00</span>
+<span class="sr-state" id="srState">Ready to record</span>
+</div>
+
+<div>
+<button id="srStart" type="button">Start recording</button>
+<button id="srPause" type="button" class="secondary" disabled>Pause</button>
+<button id="srResume" type="button" class="secondary" disabled>Resume</button>
+<button id="srStop" type="button" class="danger" disabled>Stop</button>
+</div>
+
+<video class="sr-video" id="srVideo" controls playsinline muted hidden></video>
+<div class="sr-meta" id="srMeta"></div>
+<div><a class="sr-dl" id="srDownload" href="#" download="screen-recording.webm" aria-disabled="true">Download recording</a></div>
+
+<div class="status" id="srStatus">Press Start recording, then choose the screen, window, or tab you want to capture. Best on a desktop or laptop browser (Chrome, Edge, or Firefox).</div>
+</div>
+
+<h2>How to use it</h2>
+<p><strong>Short answer:</strong> press Start recording, pick what to share in your browser's picker, do your demo while the timer runs, then press Stop and download the video.</p>
+<h3>Steps</h3>
+<ol>
+<li>Decide on audio first: tick "Include my microphone" if you want to narrate, and leave tab / system audio on if the sound from the shared tab matters.</li>
+<li>Press <em>Start recording</em>. Your browser shows a picker - choose your whole screen, one window, or one browser tab. For tab audio, tick the share-audio option in that picker.</li>
+<li>Work through your demo. The live preview and timer confirm the capture is running. Use <em>Pause</em> to skip dead time and <em>Resume</em> to continue the same recording, where your browser supports it.</li>
+<li>Press <em>Stop</em> - or use your browser's own "Stop sharing" button. The finished recording appears in the player with its length and file size.</li>
+<li>Watch it once to check the picture and sound, then press <em>Download recording</em>. Recordings download as WebM video (MP4 on browsers that record MP4), which plays in Chrome, VLC, and most editors.</li>
+</ol>
+<h3>How to verify it worked</h3>
+<p>Do a ten-second test: start a recording of a single tab, scroll the page, say a sentence if the microphone is on, then stop. The preview should play back your scrolling, the timer length should match roughly ten seconds, and the downloaded file should open and play with sound. If the preview is black, the shared window was probably minimized - share it again and keep it visible.</p>
+<h3>Example</h3>
+<p>A teacher records a five-minute walkthrough of a spreadsheet: she shares the spreadsheet tab, ticks the microphone to explain each step, pauses while she looks up a figure, then resumes. The downloaded file goes straight to her students - no editing software needed.</p>
+<h3>Limits</h3>
+<p>Screen capture needs a browser that supports it: current Chrome, Edge, and Firefox on desktop work best. Safari and most phone browsers limit or block screen capture, and this tool will tell you clearly if yours cannot record. Pause and resume depend on your browser's recorder; if they are unavailable the buttons stay disabled and you can still record in one take. Very long recordings are held in your browser's memory until you download them, so stop and download in chunks for sessions over about 30 minutes, and download promptly - closing the tab discards an undownloaded recording. WebM files may need conversion for some editors that only accept MP4.</p>
+<div class="note"><strong>Privacy:</strong> your screen, microphone, and the finished recording never leave your device. Capture, mixing, and the download file all happen locally in your browser - nothing is uploaded or stored on our servers. Only share windows you are comfortable recording, and close anything private first.</div>
+<h3>Related guides</h3>
+<ul>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/subtitle-editor-edit-and-fix-srt.html">Subtitle editor - edit and fix SRT subtitles</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/youtube-thumbnail-maker-create-1280x720.html">YouTube thumbnail maker - create 1280x720 thumbnails</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/image-compressor-reduce-photo-size.html">Image compressor - reduce photo size</a></li>
+</ul>
+<p><em>Last updated: December 10, 2026. Tested in current Chrome and Firefox on desktop; screen, window, and tab capture, microphone mixing, pause/resume, and download verified.</em></p>
+</div>
+<script>
+(function(){
+/*PURE-BEGIN*/
+var SR_MIME_CANDIDATES=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4;codecs=avc1,mp4a.40.2','video/mp4'];
+function srPickMime(isSupported){
+if(typeof isSupported!=='function')return '';
+for(var i=0;i<SR_MIME_CANDIDATES.length;i++){
+var m=SR_MIME_CANDIDATES[i];
+var ok=false;
+try{ok=!!isSupported(m);}catch(e){ok=false;}
+if(ok)return m;
+}
+return '';
+}
+function srFormatElapsed(sec){
+var s=Math.max(0,Math.floor(Number(sec)||0));
+var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;
+function pad(n){return (n<10?'0':'')+n;}
+if(h>0)return h+':'+pad(m)+':'+pad(r);
+return pad(m)+':'+pad(r);
+}
+function srFormatSize(bytes){
+var b=Number(bytes)||0;
+if(b<1024)return b+' B';
+if(b<1024*1024)return (b/1024).toFixed(1)+' KB';
+if(b<1024*1024*1024)return (b/(1024*1024)).toFixed(2)+' MB';
+return (b/(1024*1024*1024)).toFixed(2)+' GB';
+}
+function srExtForMime(mime){
+var m=String(mime||'').toLowerCase();
+if(m.indexOf('mp4')!==-1)return 'mp4';
+if(m.indexOf('webm')!==-1)return 'webm';
+return 'webm';
+}
+function srFileName(mime,date){
+var d=date||new Date();
+function pad(n){return (n<10?'0':'')+n;}
+var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());
+return 'screen-recording-'+stamp+'.'+srExtForMime(mime);
+}
+/*PURE-END*/
+function el(id){return document.getElementById(id);}
+var st=el('srStatus'),video=el('srVideo'),timerEl=el('srTimer'),stateEl=el('srState'),dot=el('srDot'),meta=el('srMeta'),dl=el('srDownload');
+var btnStart=el('srStart'),btnPause=el('srPause'),btnResume=el('srResume'),btnStop=el('srStop');
+var recorder=null,displayStream=null,micStream=null,audioCtx=null,combinedStream=null;
+var chunks=[],startedAt=0,elapsedBefore=0,timerId=null,objectUrl=null,lastMime='';
+function setStatus(ok,msg){st.className='status '+(ok?'ok':'err');st.textContent=msg;}
+function setState(text,mode){stateEl.textContent=text;dot.className='sr-dot'+(mode==='live'?' live':mode==='paused'?' paused':'');}
+function currentElapsed(){
+if(!startedAt)return elapsedBefore;
+return elapsedBefore+(Date.now()-startedAt)/1000;
+}
+function tick(){timerEl.textContent=srFormatElapsed(currentElapsed());}
+function startTimer(){stopTimer();startedAt=Date.now();tick();timerId=setInterval(tick,250);}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}if(startedAt){elapsedBefore=currentElapsed();startedAt=0;}tick();}
+function setButtons(recording,paused){
+btnStart.disabled=recording;
+btnStop.disabled=!recording;
+var canPause=!!(recorder&&typeof recorder.pause==='function'&&typeof recorder.resume==='function');
+btnPause.disabled=!recording||paused||!canPause;
+btnResume.disabled=!recording||!paused||!canPause;
+el('srMic').disabled=recording;
+el('srSysAudio').disabled=recording;
+}
+function stopTracks(stream){if(stream){stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});}}
+function cleanupCapture(){
+stopTracks(displayStream);stopTracks(micStream);
+displayStream=null;micStream=null;combinedStream=null;
+if(audioCtx){try{audioCtx.close();}catch(e){}audioCtx=null;}
+video.srcObject=null;
+}
+function finishRecording(){
+stopTimer();
+var mime=(recorder&&recorder.mimeType)||lastMime||'video/webm';
+var blob=new Blob(chunks,{type:mime});
+chunks=[];
+cleanupCapture();
+recorder=null;
+setButtons(false,false);
+if(!blob.size){
+setState('Ready to record','');
+setStatus(false,'The recording came out empty. This can happen if sharing was stopped instantly or the shared window was closed. Press Start recording and try again, keeping the shared window visible.');
+return;
+}
+if(objectUrl)URL.revokeObjectURL(objectUrl);
+objectUrl=URL.createObjectURL(blob);
+video.srcObject=null;
+video.src=objectUrl;
+video.muted=false;
+video.hidden=false;
+var name=srFileName(mime);
+dl.href=objectUrl;
+dl.setAttribute('download',name);
+dl.setAttribute('aria-disabled','false');
+meta.textContent='Length '+srFormatElapsed(elapsedBefore)+' - Size '+srFormatSize(blob.size)+' - Format '+srExtForMime(mime).toUpperCase();
+setState('Recording ready','');
+var warn=blob.size>200*1024*1024?' It is a large file - download it now before closing this tab.':'';
+setStatus(true,'Recording finished. Watch the preview to check picture and sound, then download it.'+warn);
+}
+function onShareEnded(){
+if(recorder&&recorder.state!=='inactive'){
+setStatus(true,'Sharing ended from the browser controls. Finishing your recording...');
+try{recorder.stop();}catch(e){finishRecording();}
+}
+}
+function buildCombinedStream(display,mic){
+var tracks=display.getVideoTracks().slice();
+var displayAudio=display.getAudioTracks();
+if(!mic){
+displayAudio.forEach(function(t){tracks.push(t);});
+return new MediaStream(tracks);
+}
+var AC=window.AudioContext||window.webkitAudioContext;
+if(!AC){
+mic.getAudioTracks().forEach(function(t){tracks.push(t);});
+return new MediaStream(tracks);
+}
+audioCtx=new AC();
+var dest=audioCtx.createMediaStreamDestination();
+if(displayAudio.length){
+try{audioCtx.createMediaStreamSource(new MediaStream(displayAudio)).connect(dest);}catch(e){}
+}
+try{audioCtx.createMediaStreamSource(mic).connect(dest);}catch(e){}
+dest.stream.getAudioTracks().forEach(function(t){tracks.push(t);});
+return new MediaStream(tracks);
+}
+async function startRecording(){
+if(recorder&&recorder.state!=='inactive')return;
+if(!navigator.mediaDevices||typeof navigator.mediaDevices.getDisplayMedia!=='function'||typeof MediaRecorder==='undefined'){
+setStatus(false,'This browser cannot record the screen. Screen capture needs a desktop browser such as current Chrome, Edge, or Firefox. Safari and most phone browsers limit or block it. Please open this page on a computer to record.');
+return;
+}
+var mime=srPickMime(function(m){return typeof MediaRecorder.isTypeSupported==='function'&&MediaRecorder.isTypeSupported(m);});
+if(!mime){
+setStatus(false,'This browser does not offer a supported video recording format (WebM or MP4). Please try current Chrome, Edge, or Firefox on a computer.');
+return;
+}
+setStatus(true,'Opening the share picker - choose your screen, a window, or a tab.');
+btnStart.disabled=true;
+try{
+displayStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:el('srSysAudio').checked});
+}catch(err){
+btnStart.disabled=false;
+if(err&&(err.name==='NotAllowedError'||err.name==='AbortError')){
+setStatus(false,'Recording was cancelled or permission was denied. Press Start recording again and allow sharing in the browser picker. If you blocked it earlier, use the browser address-bar permissions to allow screen sharing for this site.');
+}else if(err&&(err.name==='NotSupportedError'||err.name==='NotFoundError')){
+setStatus(false,'No screen, window, or tab was available to share, or this browser does not support screen capture. Try current Chrome, Edge, or Firefox on a computer.');
+}else{
+setStatus(false,'Could not start screen capture'+(err&&err.message?': '+err.message:'')+'. Please try again, or use a desktop browser such as Chrome, Edge, or Firefox.');
+}
+return;
+}
+micStream=null;
+if(el('srMic').checked){
+try{
+micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+}catch(err){
+stopTracks(displayStream);displayStream=null;
+btnStart.disabled=false;
+setStatus(false,'Microphone permission was denied, so recording did not start. Allow microphone access in your browser, or untick "Include my microphone" to record without narration.');
+return;
+}
+}
+combinedStream=buildCombinedStream(displayStream,micStream);
+chunks=[];elapsedBefore=0;startedAt=0;lastMime=mime;
+try{
+recorder=new MediaRecorder(combinedStream,{mimeType:mime});
+}catch(err){
+try{recorder=new MediaRecorder(combinedStream);}catch(e2){
+cleanupCapture();btnStart.disabled=false;
+setStatus(false,'This browser could not start its video recorder. Please try current Chrome, Edge, or Firefox on a computer.');
+return;
+}
+}
+recorder.addEventListener('dataavailable',function(e){if(e.data&&e.data.size)chunks.push(e.data);});
+recorder.addEventListener('stop',finishRecording);
+recorder.addEventListener('error',function(){
+setStatus(false,'The recorder hit an error and stopped. Any captured part will still be offered for download if it exists.');
+});
+displayStream.getVideoTracks().forEach(function(t){t.addEventListener('ended',onShareEnded);});
+if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
+dl.removeAttribute('href');dl.setAttribute('aria-disabled','true');
+meta.textContent='';
+video.removeAttribute('src');
+video.srcObject=combinedStream;
+video.muted=true;
+video.hidden=false;
+video.play().catch(function(){});
+recorder.start(1000);
+startTimer();
+setButtons(true,false);
+setState('Recording','live');
+var canPause=typeof recorder.pause==='function'&&typeof recorder.resume==='function';
+setStatus(true,'Recording now. '+(canPause?'Use Pause to skip dead time, then Resume. ':'Pause is not supported by this browser, so record in one take. ')+'Press Stop when you are done - or use your browser Stop sharing button.');
+}
+btnStart.addEventListener('click',startRecording);
+btnPause.addEventListener('click',function(){
+if(recorder&&recorder.state==='recording'&&typeof recorder.pause==='function'){
+recorder.pause();stopTimer();setButtons(true,true);setState('Paused','paused');
+setStatus(true,'Paused. The timer is holding - press Resume to continue the same recording.');
+}
+});
+btnResume.addEventListener('click',function(){
+if(recorder&&recorder.state==='paused'&&typeof recorder.resume==='function'){
+recorder.resume();startTimer();setButtons(true,false);setState('Recording','live');
+setStatus(true,'Recording again.');
+}
+});
+btnStop.addEventListener('click',function(){
+if(recorder&&recorder.state!=='inactive'){
+setStatus(true,'Stopping and preparing your video...');
+try{recorder.stop();}catch(e){finishRecording();}
+}
+});
+setButtons(false,false);
+if(!navigator.mediaDevices||typeof navigator.mediaDevices.getDisplayMedia!=='function'||typeof MediaRecorder==='undefined'){
+setStatus(false,'Heads up: this browser does not support screen recording. Open this page in current Chrome, Edge, or Firefox on a computer to record. Safari and most phone browsers limit or block screen capture.');
+}
+})();
+</script>

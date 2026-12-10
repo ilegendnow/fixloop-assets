@@ -1,0 +1,291 @@
+<p><img alt="Joining several video clips into one film" src="https://ilegendnow.github.io/fixloop-assets/real/video-merger.jpg" style="width:100%;height:auto;border-radius:12px"/></p>
+<style>.fl-tool h2{font-size:22px;margin:28px 0 8px}
+.fl-tool h3{font-size:18px;margin:18px 0 6px}
+.fl-tool .tool{border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:18px 0;background:#fafafa}
+.fl-tool .tool-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.fl-tool .tool-head h3{margin:0}
+.fl-tool .tool-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#0ea5e9);flex:none;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.fl-tool label{display:block;font-size:14px;margin:10px 0 4px}
+.fl-tool textarea,.fl-tool input[type=text],.fl-tool input[type=number],.fl-tool input[type=file]{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;box-sizing:border-box}
+.fl-tool select{padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;max-width:100%}
+.fl-tool button{padding:9px 16px;border:1px solid #2563eb;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-size:15px;cursor:pointer;margin:6px 6px 0 0}
+.fl-tool button.secondary{background:#fff;color:#2563eb}
+.fl-tool button.danger{background:#fff;color:#b91c1c;border-color:#b91c1c}
+.fl-tool button.small{padding:5px 10px;font-size:13px;margin:3px 3px 0 0}
+.fl-tool button:disabled{opacity:.55;cursor:default}
+.fl-tool .status{border-radius:8px;padding:12px;margin-top:14px;font-size:15px;background:#fff;border:1px solid #e2e2e2}
+.fl-tool .status.ok{border-color:#9ed3a6;background:#eef8f0}
+.fl-tool .status.err{border-color:#e5a3a3;background:#fdf0f0}
+.fl-tool .note{background:#eef5fc;border:1px solid #c9dff5;border-radius:8px;padding:12px 14px;font-size:15px}
+.fl-tool .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.fl-tool .grid2{grid-template-columns:1fr}}
+.fl-tool .vm-video{width:100%;max-height:360px;background:#000;border-radius:8px;margin-top:8px}
+.fl-tool .vm-bar{height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin-top:10px;display:none}
+.fl-tool .vm-bar>div{height:100%;width:0%;background:#2563eb;transition:width .3s}
+.fl-tool .vm-log{font-family:monospace;font-size:11px;color:#666;white-space:pre-wrap;word-break:break-all;margin-top:8px;max-height:64px;overflow:hidden}
+.fl-tool .vm-dl{display:inline-block;margin-top:10px;padding:10px 18px;background:#16a34a;color:#fff;border-radius:8px;text-decoration:none;font-size:15px}
+.fl-tool .vm-meta{font-size:14px;color:#444;margin-top:6px}
+.fl-tool .vm-clip{border:1px solid #e2e2e2;border-radius:8px;padding:10px 12px;margin-top:10px;background:#fff}
+.fl-tool .vm-clip .vm-name{font-weight:bold;word-break:break-all}
+.fl-tool .vm-clip .vm-info{font-size:13px;color:#555;margin-top:2px}</style>
+<div class="fl-tool">
+<p>Join several video clips into one MP4, in the order you choose. Add your clips, reorder them with the arrow buttons, and merge. Clips of different sizes are fitted into a clean 1280x720 frame without stretching, and everything happens on your device.</p>
+
+<div class="tool">
+<div class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></span><h3>Video merger</h3></div>
+<label for="vmFiles">Add video clips (you can select several at once, and add more later)</label>
+<input id="vmFiles" type="file" accept="video/*,.mkv,.mov,.webm,.mp4,.avi" multiple/>
+<div id="vmList"></div>
+<div class="vm-meta" id="vmTotals"></div>
+<div>
+<button id="vmMerge" type="button">Merge clips into one MP4</button>
+<button id="vmClear" type="button" class="danger">Remove all clips</button>
+</div>
+<div class="vm-bar" id="vmBar"><div id="vmBarFill"></div></div>
+<div class="status" id="vmStatus">Add at least two clips to begin. First use downloads the video engine (about 25 MB, once). Processing happens on your device; nothing is uploaded.</div>
+<div class="vm-log" id="vmLog"></div>
+<div id="vmResult" style="display:none">
+<h3>Merged video</h3>
+<video class="vm-video" id="vmOut" controls></video>
+<div class="vm-meta" id="vmOutMeta"></div>
+<a class="vm-dl" id="vmDownload" href="#" download="merged.mp4">Download merged MP4</a>
+</div>
+</div>
+
+<h2>How to use it</h2>
+<p><strong>Short answer:</strong> add two or more clips, put them in the order you want with the up and down buttons, press Merge, then download one MP4 with all the clips joined back to back.</p>
+<h3>Steps</h3>
+<ol>
+<li>Choose your video clips. You can select several files at once, and use the same picker again to add more.</li>
+<li>Check the list: each clip shows its name, size and duration. Use the up and down buttons to set the play order, or Remove to drop a clip.</li>
+<li>Press <em>Merge clips into one MP4</em>. The first merge also downloads the video engine (about 25 MB, one time only). Merging re-encodes, so it takes roughly as long as the total clip length on a phone, faster on a computer.</li>
+<li>Play the merged result to check the order and joins, then press <em>Download merged MP4</em>.</li>
+</ol>
+<h3>How to verify it worked</h3>
+<p>The result player shows the merged video, and the line under it lists how many clips were joined, the total length and the output size. The total length should be close to the sum of the clip durations shown in your list, and each clip should appear in the order you set.</p>
+<h3>Example</h3>
+<p>You filmed a product demo in three takes on your phone: an intro, the demo itself, and a closing shot. Add the three clips, order them intro, demo, closing, and merge them into one video ready to upload, without installing an editor.</p>
+<h3>Limits</h3>
+<p>To join clips reliably, every clip is fitted into a 1280x720 (720p) frame at 30 frames per second: smaller or taller clips get black bars instead of being stretched, and larger clips are scaled down. Audio is kept when every clip has an audio track. If even one clip has no audio (for example a silent screen recording), the merge is retried automatically without audio and the tool tells you, so the result is silent rather than failed. Merging runs in your browser: a combined size over 200 MB may be slow, over 500 MB is refused, and up to 10 clips can be merged at once. This tool joins clips end to end only; it does not add transitions, text or music.</p>
+<div class="note"><strong>Privacy:</strong> your clips are processed locally in your browser with an on-device video engine. Nothing is uploaded to our servers or anyone else. The only download is the engine itself, about 25 MB, once.</div>
+<h3>Related guides</h3>
+<ul>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/youtube-thumbnail-maker-create-1280x720.html">YouTube thumbnail maker - 1280x720 thumbnails</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/subtitle-editor-edit-and-fix-srt.html">Subtitle editor - edit and fix SRT subtitles</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/image-compressor-reduce-photo-size.html">Image compressor - reduce photo size</a></li>
+</ul>
+<p><em>Last updated: December 10, 2026. Tested in current Chrome and Firefox on desktop and Android with mixed-size MP4 clips, including a clip without audio; order, joins and the silent fallback verified.</em></p>
+</div>
+<script>
+(function(){
+/*PURE-BEGIN*/
+function vmNormalizeFilter(){
+return 'scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30';
+}
+function vmBuildFilter(n,withAudio){
+var parts=[];
+var labels=[];
+for(var i=0;i<n;i++){
+parts.push('['+i+':v]'+vmNormalizeFilter()+'[v'+i+']');
+if(withAudio)parts.push('['+i+':a]aresample=44100[a'+i+']');
+labels.push('[v'+i+']'+(withAudio?'[a'+i+']':''));
+}
+parts.push(labels.join('')+'concat=n='+n+':v=1:a='+(withAudio?'1':'0')+'[vout]'+(withAudio?'[aout]':''));
+return parts.join(';');
+}
+function vmBuildArgs(names,withAudio){
+var args=[];
+names.forEach(function(nm){args.push('-i',nm);});
+args.push('-filter_complex',vmBuildFilter(names.length,withAudio));
+args.push('-map','[vout]');
+if(withAudio)args.push('-map','[aout]');
+args.push('-c:v','libx264','-crf','23','-preset','medium');
+if(withAudio)args.push('-c:a','aac','-b:a','128k');
+args.push('-movflags','+faststart','out.mp4');
+return args;
+}
+function vmValidate(count,totalBytes){
+if(count<2)return 'Add at least two clips to merge.';
+if(count>10)return 'You can merge up to 10 clips at once. Remove some clips and merge in two rounds.';
+if(totalBytes>500*1024*1024)return 'The clips total '+vmFormatSize(totalBytes)+'. Merges over 500 MB are too large for a browser; compress the clips first.';
+return null;
+}
+function vmFormatSize(bytes){
+if(!isFinite(bytes)||bytes<0)return '0 B';
+if(bytes<1024)return bytes+' B';
+if(bytes<1024*1024)return (bytes/1024).toFixed(1)+' KB';
+if(bytes<1024*1024*1024)return (bytes/1048576).toFixed(1)+' MB';
+return (bytes/1073741824).toFixed(2)+' GB';
+}
+function vmFormatTime(sec){
+if(!isFinite(sec)||sec<0)return '0:00';
+var total=Math.round(sec);
+var h=Math.floor(total/3600);
+var m=Math.floor((total-h*3600)/60);
+var s=total-h*3600-m*60;
+if(h>0)return h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+return m+':'+(s<10?'0':'')+s;
+}
+function vmExtOf(name){
+var m=String(name||'').toLowerCase().match(/\.(mp4|mov|mkv|webm|avi|m4v|3gp|mpg|mpeg|wmv|flv|ts)$/);
+return m?'.'+m[1]:'.mp4';
+}
+function vmMove(arr,idx,dir){
+var j=idx+dir;
+if(idx<0||idx>=arr.length||j<0||j>=arr.length)return arr.slice();
+var out=arr.slice();
+var t=out[idx];out[idx]=out[j];out[j]=t;
+return out;
+}
+/*PURE-END*/
+function el(id){return document.getElementById(id);}
+var st=el('vmStatus'),logEl=el('vmLog'),bar=el('vmBar'),barFill=el('vmBarFill');
+var clips=[]; /* {file, name, size, duration} */
+var outURL=null,busy=false;
+var logLines=[];
+function setStatus(kind,msg){st.className='status'+(kind?' '+kind:'');st.textContent=msg;}
+function onLog(msg){
+logLines.push(String(msg));
+if(logLines.length>3)logLines.shift();
+logEl.textContent=logLines.join('\n');
+}
+function onProgress(p){
+if(!isFinite(p))return;
+var pct=Math.max(0,Math.min(100,Math.round(p*100)));
+bar.style.display='block';barFill.style.width=pct+'%';
+setStatus('','Merging... '+pct+'% (keep this tab open)');
+}
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src));};document.head.appendChild(s);});}
+async function getFFmpeg(onProg,onLg){
+if(window.__flFF)return window.__flFF;
+await loadScript('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js');
+await loadScript('https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js');
+var FFmpeg=window.FFmpegWASM.FFmpeg;var toBlobURL=window.FFmpegUtil.toBlobURL;
+var ff=new FFmpeg();
+ff.on('progress',function(e){if(onProg)onProg(e.progress);});
+ff.on('log',function(e){if(onLg)onLg(e.message);});
+await ff.load({coreURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm','application/wasm')});
+window.__flFF=ff;return ff;
+}
+function totalBytes(){return clips.reduce(function(a,c){return a+c.size;},0);}
+function totalDuration(){return clips.reduce(function(a,c){return a+(c.duration||0);},0);}
+function renderList(){
+var list=el('vmList');
+list.innerHTML='';
+clips.forEach(function(c,idx){
+var div=document.createElement('div');div.className='vm-clip';
+var name=document.createElement('div');name.className='vm-name';
+name.textContent=(idx+1)+'. '+c.name;
+var info=document.createElement('div');info.className='vm-info';
+info.textContent=vmFormatSize(c.size)+(c.duration?' - '+vmFormatTime(c.duration):' - reading duration...');
+div.appendChild(name);div.appendChild(info);
+var up=document.createElement('button');up.type='button';up.className='secondary small';up.textContent='Move up';
+up.disabled=idx===0||busy;
+up.addEventListener('click',function(){clips=vmMove(clips,idx,-1);renderList();});
+var down=document.createElement('button');down.type='button';down.className='secondary small';down.textContent='Move down';
+down.disabled=idx===clips.length-1||busy;
+down.addEventListener('click',function(){clips=vmMove(clips,idx,1);renderList();});
+var rm=document.createElement('button');rm.type='button';rm.className='danger small';rm.textContent='Remove';
+rm.disabled=busy;
+rm.addEventListener('click',function(){clips.splice(idx,1);renderList();});
+div.appendChild(up);div.appendChild(down);div.appendChild(rm);
+list.appendChild(div);
+});
+var t=el('vmTotals');
+if(clips.length){
+t.textContent=clips.length+' clip'+(clips.length===1?'':'s')+' - total '+vmFormatSize(totalBytes())+(totalDuration()?' - about '+vmFormatTime(totalDuration())+' long':'')+(totalBytes()>200*1024*1024?' - large total, merging may be slow on this device.':'');
+}else{
+t.textContent='';
+}
+el('vmMerge').disabled=busy||clips.length<2;
+}
+function probeDuration(clip){
+var url=URL.createObjectURL(clip.file);
+var v=document.createElement('video');
+v.preload='metadata';
+v.onloadedmetadata=function(){clip.duration=v.duration||0;URL.revokeObjectURL(url);renderList();};
+v.onerror=function(){clip.duration=0;URL.revokeObjectURL(url);renderList();};
+v.src=url;
+}
+el('vmFiles').addEventListener('change',function(){
+var files=el('vmFiles').files;
+if(!files||!files.length)return;
+var added=0;
+for(var i=0;i<files.length;i++){
+if(clips.length>=10){setStatus('err','You can merge up to 10 clips at once. Extra files were not added.');break;}
+clips.push({file:files[i],name:files[i].name,size:files[i].size,duration:0});
+probeDuration(clips[clips.length-1]);
+added++;
+}
+el('vmFiles').value='';
+renderList();
+if(added&&clips.length<2)setStatus('','One clip added. Add at least one more, then merge.');
+else if(added)setStatus('ok',clips.length+' clips ready. Check the order, then press Merge.');
+});
+el('vmClear').addEventListener('click',function(){
+if(busy)return;
+clips=[];
+renderList();
+el('vmResult').style.display='none';
+setStatus('','All clips removed. Add at least two clips to begin.');
+});
+async function runMerge(ff,names,withAudio){
+var code=await ff.exec(vmBuildArgs(names,withAudio));
+if(code!==0)throw new Error('ffmpeg exit code '+code);
+var data=await ff.readFile('out.mp4');
+if(!data||!data.length)throw new Error('empty output');
+return new Blob([data.buffer],{type:'video/mp4'});
+}
+el('vmMerge').addEventListener('click',async function(){
+if(busy)return;
+var err=vmValidate(clips.length,totalBytes());
+if(err){setStatus('err',err);return;}
+busy=true;
+renderList();
+el('vmResult').style.display='none';
+logLines=[];logEl.textContent='';
+bar.style.display='block';barFill.style.width='0%';
+setStatus('','Loading the video engine (first use downloads about 25 MB, once)...');
+var ff=null,names=[],audioDropped=false;
+try{
+ff=await getFFmpeg(onProgress,onLog);
+setStatus('','Preparing clips...');
+for(var i=0;i<clips.length;i++){
+var nm='in'+i+vmExtOf(clips[i].name);
+names.push(nm);
+await ff.writeFile(nm,await window.FFmpegUtil.fetchFile(clips[i].file));
+}
+setStatus('','Merging... 0% (keep this tab open)');
+var blob;
+try{
+blob=await runMerge(ff,names,true);
+}catch(e1){
+audioDropped=true;
+setStatus('','One of the clips has no audio track, so the merge is being retried without audio...');
+try{await ff.deleteFile('out.mp4');}catch(e2){}
+blob=await runMerge(ff,names,false);
+}
+if(outURL)URL.revokeObjectURL(outURL);
+outURL=URL.createObjectURL(blob);
+el('vmOut').src=outURL;
+el('vmResult').style.display='block';
+el('vmDownload').href=outURL;
+el('vmOutMeta').textContent=clips.length+' clips joined - about '+vmFormatTime(totalDuration())+' - output size '+vmFormatSize(blob.size)+' - 1280x720'+(audioDropped?' - audio dropped (a clip had no audio track)':' - with audio');
+barFill.style.width='100%';
+if(audioDropped)setStatus('ok','Done. Note: one clip had no audio track, so the merged video is silent. Play it to check the joins, then download.');
+else setStatus('ok','Done. Play the merged video to check the order, then download it.');
+}catch(e){
+setStatus('err','Merging failed: '+(e&&e.message?e.message:e)+'. Try fewer or shorter clips, or check that every clip plays in your browser. Nothing was uploaded.');
+}finally{
+if(ff){
+for(var j=0;j<names.length;j++){try{await ff.deleteFile(names[j]);}catch(e){}}
+try{await ff.deleteFile('out.mp4');}catch(e){}
+}
+busy=false;
+renderList();
+setTimeout(function(){bar.style.display='none';},1200);
+}
+});
+renderList();
+})();
+</script>

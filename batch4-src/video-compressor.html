@@ -1,0 +1,247 @@
+<p><img alt="A person filming a video on a smartphone, ready to compress the large file" src="https://ilegendnow.github.io/fixloop-assets/real/video-compressor.jpg" style="width:100%;height:auto;border-radius:12px"/></p>
+<style>.fl-tool h2{font-size:22px;margin:28px 0 8px}
+.fl-tool h3{font-size:18px;margin:18px 0 6px}
+.fl-tool .tool{border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:18px 0;background:#fafafa}
+.fl-tool .tool-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.fl-tool .tool-head h3{margin:0}
+.fl-tool .tool-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#0ea5e9);flex:none;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.fl-tool label{display:block;font-size:14px;margin:10px 0 4px}
+.fl-tool textarea,.fl-tool input[type=text],.fl-tool input[type=number],.fl-tool input[type=file]{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;box-sizing:border-box}
+.fl-tool select{padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;max-width:100%}
+.fl-tool button{padding:9px 16px;border:1px solid #2563eb;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-size:15px;cursor:pointer;margin:6px 6px 0 0}
+.fl-tool button.secondary{background:#fff;color:#2563eb}
+.fl-tool button:disabled{opacity:.55;cursor:not-allowed}
+.fl-tool .status{border-radius:8px;padding:12px;margin-top:14px;font-size:15px;background:#fff;border:1px solid #e2e2e2}
+.fl-tool .status.ok{border-color:#9ed3a6;background:#eef8f0}
+.fl-tool .status.err{border-color:#e5a3a3;background:#fdf0f0}
+.fl-tool .status.warn{border-color:#e8cf8a;background:#fdf8e7}
+.fl-tool .note{background:#eef5fc;border:1px solid #c9dff5;border-radius:8px;padding:12px 14px;font-size:15px}
+.fl-tool .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.fl-tool .grid2{grid-template-columns:1fr}}
+.fl-tool label.check{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:14px;cursor:pointer}
+.fl-tool label.check input{width:18px;height:18px;flex:none}
+.fl-tool .filemeta{font-size:14px;color:#444;margin-top:8px;word-break:break-all}
+.fl-tool .progresswrap{display:none;height:14px;background:#e5e9f0;border-radius:7px;margin-top:12px;overflow:hidden}
+.fl-tool .progressbar{height:100%;width:0%;background:#2563eb;border-radius:7px;transition:width .3s}
+.fl-tool .logline{font-size:12px;color:#777;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-tool .result{display:none;margin-top:16px}
+.fl-tool .result video{width:100%;max-height:420px;background:#000;border-radius:8px}
+.fl-tool .sizes{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.fl-tool .sizecard{flex:1;min-width:130px;background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:10px;text-align:center}
+.fl-tool .sizecard .v{font-size:20px;font-weight:bold;color:#2563eb}
+.fl-tool .sizecard .k{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.4px}
+.fl-tool .dl-link{display:inline-block;padding:10px 18px;border-radius:8px;background:#16a34a;color:#fff;font-size:15px;text-decoration:none;margin-top:6px}
+.fl-tool .hint{font-size:13px;color:#666;margin-top:4px}</style>
+<div class="fl-tool">
+<p>Shrink a large video file right in your browser so it fits WhatsApp, email, or a website upload limit. Pick a video, choose how small it should be, and download the compressed MP4. Everything runs on your device - your video is never uploaded to a server.</p>
+
+<div class="tool">
+<div class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3"/><path d="M3 3l6 6"/><path d="M16 3v5h5"/><path d="M21 3l-6 6"/><path d="M8 21v-5H3"/><path d="M3 21l6-6"/><path d="M16 21v-5h5"/><path d="M21 21l-6-6"/></svg></span><h3>Video compressor</h3></div>
+<label for="vcFile">Choose a video file</label>
+<input id="vcFile" type="file" accept="video/*,.mkv,.mov,.webm,.avi,.mp4,.m4v,.3gp,.wmv,.flv,.ts,.mpg,.mpeg"/>
+<div class="filemeta" id="vcMeta"></div>
+<div class="grid2">
+<div><label for="vcQuality">Compression level</label>
+<select id="vcQuality"><option value="28" selected>Balanced - good quality, much smaller</option><option value="32">Smaller - noticeable quality drop</option><option value="36">Smallest - for tight size limits</option></select>
+<div class="hint">Balanced suits most videos. Pick Smallest only when you must hit a strict limit.</div></div>
+<div><label for="vcRes">Maximum resolution</label>
+<select id="vcRes"><option value="0" selected>Original resolution</option><option value="720">720p (HD)</option><option value="480">480p</option><option value="360">360p (smallest files)</option></select>
+<div class="hint">Lowering resolution is the fastest way to cut file size.</div></div>
+</div>
+<label class="check" for="vcMute"><input id="vcMute" type="checkbox"/> Remove audio (smaller file, silent video)</label>
+<div>
+<button id="vcRun" type="button" disabled>Compress video</button>
+</div>
+<div class="hint">First use downloads the video engine (about 25 MB, once). Processing happens on your device; nothing is uploaded.</div>
+<div class="progresswrap" id="vcProgressWrap"><div class="progressbar" id="vcProgressBar"></div></div>
+<div class="logline" id="vcLog"></div>
+<div class="status" id="vcStatus">Choose a video above to get started. MP4, MOV, WebM, MKV and most phone videos work.</div>
+<div class="result" id="vcResult">
+<h3>Your compressed video</h3>
+<div class="sizes">
+<div class="sizecard"><div class="v" id="vcBefore">-</div><div class="k">Original size</div></div>
+<div class="sizecard"><div class="v" id="vcAfter">-</div><div class="k">Compressed size</div></div>
+<div class="sizecard"><div class="v" id="vcSaved">-</div><div class="k">Space saved</div></div>
+</div>
+<video id="vcPreview" controls playsinline></video>
+<div><a class="dl-link" id="vcDownload" href="#" download="compressed.mp4">Download compressed MP4</a></div>
+</div>
+</div>
+
+<h2>How to use it</h2>
+<p><strong>Short answer:</strong> choose your video, leave the level on Balanced (drop the resolution to 720p or 480p if the file is huge), press Compress video, then preview and download the result.</p>
+<h3>Steps</h3>
+<ol>
+<li>Tap <em>Choose a video file</em> and pick the video. Its name, size, duration and resolution appear under the picker.</li>
+<li>Choose a compression level. Balanced keeps the picture looking close to the original; Smaller and Smallest trade more quality for a much smaller file.</li>
+<li>If the video is 1080p or 4K and you only need it for chat or social media, set the maximum resolution to 720p - this alone can cut the size by more than half.</li>
+<li>Tick <em>Remove audio</em> only for silent clips, screen recordings with no sound worth keeping, or when you need every last megabyte.</li>
+<li>Press <em>Compress video</em> and keep the tab open. The progress bar shows how far along it is; long videos take a few minutes on phones.</li>
+<li>Preview the result, check the before-and-after sizes, and download the MP4.</li>
+</ol>
+<h3>How to verify it worked</h3>
+<p>Compare the two size cards above the preview: the compressed size should be clearly smaller, and the Space saved card shows the percentage. Play the preview from start to finish and confirm the picture and sound are acceptable - check a busy scene with movement, where compression artifacts show first. If the result looks too soft, run it again with Balanced and the original resolution; if it is still too big for your limit, rerun with Smaller or a lower resolution.</p>
+<h3>Example</h3>
+<p>A 90 MB phone video of a family trip needs to go to a relative on a slow connection. With Balanced and a 720p cap it comes out at about 18 MB - an 80% saving - and still looks sharp on a phone screen, so it sends in under a minute instead of failing halfway.</p>
+<h3>Limits</h3>
+<p>Compression always removes some detail; how much depends on the level and on the video itself. Videos that are already heavily compressed (for example, ones forwarded many times on WhatsApp) may barely shrink, and in rare cases the output can even be slightly larger - the size cards tell you honestly, and you can simply keep the original. Very long or very large files are heavy work for a browser: files over 200 MB may be slow or run out of memory on weaker phones, and this tool stops at 500 MB. For those, trim the video into parts first or compress on a computer. The output is always MP4 (H.264), which plays almost everywhere.</p>
+<div class="note"><strong>Privacy:</strong> your video is processed entirely on your device by an engine that runs inside this page. The file is never uploaded, stored, or shared. The only download is the 25 MB engine itself, fetched once from a public CDN on first use.</div>
+<h3>Related guides</h3>
+<ul>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/image-compressor-reduce-photo-size.html">Image compressor - reduce photo size</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/pdf-compressor-reduce-pdf-file-size.html">PDF compressor - reduce PDF file size</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/youtube-thumbnail-maker-create-1280x720.html">YouTube thumbnail maker - create 1280x720 thumbnails</a></li>
+</ul>
+<p><em>Last updated: December 10, 2026.</em></p>
+</div>
+<script>
+(function(){
+/*PURE-BEGIN*/
+function vcFormatSize(bytes){
+var n=Number(bytes);
+if(!isFinite(n)||n<0)return '0 B';
+if(n<1024)return Math.round(n)+' B';
+var units=['KB','MB','GB'];
+var v=n/1024;
+for(var i=0;i<units.length;i++){
+if(v<1024||i===units.length-1){
+return (v>=100?Math.round(v):v.toFixed(1))+' '+units[i];
+}
+v=v/1024;
+}
+return Math.round(v)+' GB';
+}
+function vcSavedPercent(before,after){
+var b=Number(before),a=Number(after);
+if(!isFinite(b)||b<=0||!isFinite(a)||a<0)return 0;
+return Math.round((1-a/b)*100);
+}
+function vcCheckSize(bytes){
+var n=Number(bytes);
+if(!isFinite(n)||n<=0)return {ok:false,warn:false,message:'That file looks empty. Choose a different video.'};
+if(n>500*1024*1024)return {ok:false,warn:false,message:'This video is over 500 MB ('+vcFormatSize(n)+'), which is more than a browser can safely process. Trim it into smaller parts or compress it on a computer first.'};
+if(n>200*1024*1024)return {ok:true,warn:true,message:'Heads up: this video is '+vcFormatSize(n)+'. Files over 200 MB can be slow and may run out of memory on weaker phones. It will still try - keep this tab open and be patient.'};
+return {ok:true,warn:false,message:''};
+}
+function vcSafeExt(name){
+var m=String(name||'').toLowerCase().match(/\.([a-z0-9]{2,5})$/);
+var ext=m?m[1]:'mp4';
+var allowed=['mp4','mov','webm','mkv','avi','m4v','3gp','wmv','flv','ts','mpg','mpeg','ogv'];
+return allowed.indexOf(ext)>=0?ext:'mp4';
+}
+function vcBuildArgs(opts){
+opts=opts||{};
+var input=opts.inputName||'in.mp4';
+var output=opts.outputName||'out.mp4';
+var crf=Number(opts.crf);
+if(!isFinite(crf)||crf<18||crf>40)crf=28;
+var maxH=Number(opts.maxHeight)||0;
+var args=['-i',input];
+if(maxH>0)args.push('-vf','scale=-2:min(ih\\,'+Math.round(maxH)+')');
+args.push('-c:v','libx264','-crf',String(Math.round(crf)),'-preset','medium');
+if(opts.mute)args.push('-an');
+else args.push('-c:a','aac','-b:a','96k');
+args.push('-movflags','+faststart',output);
+return args;
+}
+/*PURE-END*/
+function el(id){return document.getElementById(id);}
+var fileInput=el('vcFile'),runBtn=el('vcRun'),statusEl=el('vcStatus'),metaEl=el('vcMeta');
+var progressWrap=el('vcProgressWrap'),progressBar=el('vcProgressBar'),logEl=el('vcLog');
+var resultEl=el('vcResult'),preview=el('vcPreview'),downloadLink=el('vcDownload');
+var currentFile=null,objectUrls=[];
+function setStatus(kind,msg){statusEl.className='status'+(kind?' '+kind:'');statusEl.textContent=msg;}
+function setProgress(pct){
+progressWrap.style.display='block';
+var p=Math.max(0,Math.min(100,Math.round(pct||0)));
+progressBar.style.width=p+'%';
+}
+function hideProgress(){progressWrap.style.display='none';progressBar.style.width='0%';logEl.textContent='';}
+function formatDuration(sec){
+if(!isFinite(sec)||sec<0)return '';
+var s=Math.round(sec),m=Math.floor(s/60),r=s%60;
+return m+':'+(r<10?'0':'')+r;
+}
+function revokeUrls(){objectUrls.forEach(function(u){try{URL.revokeObjectURL(u);}catch(e){}});objectUrls=[];}
+function describeFile(f){
+var parts=[f.name,vcFormatSize(f.size)];
+metaEl.textContent='Selected: '+parts.join(' - ')+' (reading video details...)';
+var url=URL.createObjectURL(f);objectUrls.push(url);
+var probe=document.createElement('video');
+probe.preload='metadata';probe.muted=true;
+probe.onloadedmetadata=function(){
+var extra='';
+if(isFinite(probe.duration)&&probe.duration>0)extra+=' - duration '+formatDuration(probe.duration);
+if(probe.videoWidth)extra+=' - '+probe.videoWidth+'x'+probe.videoHeight;
+metaEl.textContent='Selected: '+f.name+' - '+vcFormatSize(f.size)+extra;
+URL.revokeObjectURL(url);
+};
+probe.onerror=function(){metaEl.textContent='Selected: '+f.name+' - '+vcFormatSize(f.size)+' (preview details unavailable, compression can still try)';URL.revokeObjectURL(url);};
+probe.src=url;
+}
+fileInput.addEventListener('change',function(){
+revokeUrls();
+resultEl.style.display='none';preview.removeAttribute('src');preview.load();
+var f=fileInput.files&&fileInput.files[0];
+currentFile=f||null;
+if(!f){metaEl.textContent='';runBtn.disabled=true;setStatus('','Choose a video above to get started. MP4, MOV, WebM, MKV and most phone videos work.');return;}
+describeFile(f);
+var check=vcCheckSize(f.size);
+if(!check.ok){runBtn.disabled=true;setStatus('err',check.message);return;}
+runBtn.disabled=false;
+if(check.warn)setStatus('warn',check.message);
+else setStatus('ok','Video ready. Pick your settings and press Compress video.');
+});
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src));};document.head.appendChild(s);});}
+async function getFFmpeg(onProgress,onLog){
+if(window.__flFF)return window.__flFF;
+await loadScript('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js');
+await loadScript('https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js');
+var FFmpeg=window.FFmpegWASM.FFmpeg;var toBlobURL=window.FFmpegUtil.toBlobURL;
+var ff=new FFmpeg();
+ff.on('progress',function(e){if(onProgress)onProgress(e.progress);});
+ff.on('log',function(e){if(onLog)onLog(e.message);});
+await ff.load({coreURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm','application/wasm')});
+window.__flFF=ff;return ff;
+}
+runBtn.addEventListener('click',async function(){
+if(!currentFile){setStatus('err','Choose a video first.');return;}
+var check=vcCheckSize(currentFile.size);
+if(!check.ok){setStatus('err',check.message);return;}
+runBtn.disabled=true;fileInput.disabled=true;
+resultEl.style.display='none';
+setProgress(0);
+setStatus('','Loading the video engine (about 25 MB on first use, cached after that)...');
+var ff=null,inName='in.'+vcSafeExt(currentFile.name),outName='out.mp4';
+try{
+ff=await getFFmpeg(function(p){setProgress((p||0)*100);},function(msg){logEl.textContent=msg;});
+setStatus('','Compressing on your device - keep this tab open. Large videos can take a few minutes.');
+await ff.writeFile(inName,await window.FFmpegUtil.fetchFile(currentFile));
+var args=vcBuildArgs({inputName:inName,outputName:outName,crf:el('vcQuality').value,maxHeight:el('vcRes').value,mute:el('vcMute').checked});
+var code=await ff.exec(args);
+if(code!==0)throw new Error('The video engine could not process this file (exit code '+code+'). It may use a codec this browser tool cannot read. Try converting it to MP4 first, or use a different file.');
+var data=await ff.readFile(outName);
+if(!data||!data.length)throw new Error('Compression finished but produced an empty file. Try again with the Balanced level and original resolution.');
+var blob=new Blob([data.buffer],{type:'video/mp4'});
+var url=URL.createObjectURL(blob);objectUrls.push(url);
+preview.src=url;
+var base=currentFile.name.replace(/\.[^.]+$/,'')||'video';
+downloadLink.href=url;downloadLink.download=base+'-compressed.mp4';
+el('vcBefore').textContent=vcFormatSize(currentFile.size);
+el('vcAfter').textContent=vcFormatSize(blob.size);
+var saved=vcSavedPercent(currentFile.size,blob.size);
+el('vcSaved').textContent=(saved>=0?saved+'% smaller':Math.abs(saved)+'% larger');
+resultEl.style.display='block';
+setProgress(100);
+if(saved<0)setStatus('warn','Done, but this video was already tightly compressed, so the result is not smaller. Keep your original file - or try the Smallest level with a lower resolution.');
+else setStatus('ok','Done. Your video went from '+vcFormatSize(currentFile.size)+' to '+vcFormatSize(blob.size)+' ('+saved+'% smaller). Preview it above, then download.');
+}catch(err){
+setStatus('err','Compression failed: '+((err&&err.message)?err.message:'unknown error')+' Your original file is untouched. Check your connection for the first-run engine download, then try again.');
+}finally{
+if(ff){try{await ff.deleteFile(inName);}catch(e){}try{await ff.deleteFile(outName);}catch(e){}}
+runBtn.disabled=false;fileInput.disabled=false;
+setTimeout(hideProgress,1500);
+}
+});
+})();
+</script>

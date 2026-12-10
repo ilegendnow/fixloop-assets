@@ -1,0 +1,264 @@
+<p><img alt="A person recording a voice note with headphones and a microphone in a quiet room" src="https://ilegendnow.github.io/fixloop-assets/real/audio-noise-remover.jpg" style="width:100%;height:auto;border-radius:12px"/></p>
+<style>.fl-tool h2{font-size:22px;margin:28px 0 8px}
+.fl-tool h3{font-size:18px;margin:18px 0 6px}
+.fl-tool .tool{border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:18px 0;background:#fafafa}
+.fl-tool .tool-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.fl-tool .tool-head h3{margin:0}
+.fl-tool .tool-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#0ea5e9);flex:none;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.fl-tool label{display:block;font-size:14px;margin:10px 0 4px}
+.fl-tool textarea,.fl-tool input[type=text],.fl-tool input[type=number],.fl-tool input[type=file]{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;box-sizing:border-box}
+.fl-tool select{padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;max-width:100%}
+.fl-tool button{padding:9px 16px;border:1px solid #2563eb;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-size:15px;cursor:pointer;margin:6px 6px 0 0}
+.fl-tool button.secondary{background:#fff;color:#2563eb}
+.fl-tool button.danger{background:#fff;color:#b91c1c;border-color:#b91c1c}
+.fl-tool button.small{padding:5px 10px;font-size:13px;margin:3px 3px 0 0}
+.fl-tool button:disabled{opacity:.55;cursor:not-allowed}
+.fl-tool .status{border-radius:8px;padding:12px;margin-top:14px;font-size:15px;background:#fff;border:1px solid #e2e2e2}
+.fl-tool .status.ok{border-color:#9ed3a6;background:#eef8f0}
+.fl-tool .status.err{border-color:#e5a3a3;background:#fdf0f0}
+.fl-tool .note{background:#eef5fc;border:1px solid #c9dff5;border-radius:8px;padding:12px 14px;font-size:15px}
+.fl-tool .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.fl-tool .grid2{grid-template-columns:1fr}}
+.fl-tool audio{width:100%;margin-top:6px}
+.fl-tool .an-meta{font-size:14px;color:#444;margin-top:8px;word-break:break-word}
+.fl-tool .an-progress{height:10px;border-radius:6px;background:#e5e7eb;overflow:hidden;margin-top:12px;display:none}
+.fl-tool .an-progress-bar{height:100%;width:0;background:linear-gradient(135deg,#2563eb,#0ea5e9);transition:width .3s}
+.fl-tool .an-log{font-family:monospace;font-size:12px;color:#555;background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:8px 10px;margin-top:8px;white-space:pre-wrap;word-break:break-word;display:none;max-height:90px;overflow:auto}
+.fl-tool .an-result{margin-top:16px}
+.fl-tool a.an-dl{display:inline-block;padding:9px 16px;border:1px solid #2563eb;border-radius:8px;background:#2563eb;color:#fff;font-size:15px;text-decoration:none;margin:6px 6px 0 0}
+.fl-tool .an-hint{font-size:13px;color:#555;margin-top:4px}</style>
+<div class="fl-tool">
+<p>Clean up hiss, fan hum, and room noise from a voice recording right in your browser. Pick an audio file, choose how strong the cleanup should be, listen to the before and after, then download the cleaned file as MP3 or WAV. Everything runs on your device - your recording is never uploaded.</p>
+
+<div class="tool">
+<div class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4" y1="4" x2="20" y2="20"/></svg></span><h3>Audio noise remover</h3></div>
+<label for="anFile">Audio file (MP3, WAV, M4A, OGG, FLAC, WebM)</label>
+<input id="anFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.oga,.flac,.webm,.aac"/>
+<div class="an-meta" id="anMeta">No file chosen yet.</div>
+<div class="grid2">
+<div><label for="anStrength">Cleanup strength</label>
+<select id="anStrength">
+<option value="light">Light - gentle hiss reduction, keeps voice natural</option>
+<option value="medium" selected>Medium - balanced, good for most voice notes</option>
+<option value="strong">Strong - heavy fan / room noise (may soften the voice)</option>
+</select></div>
+<div><label for="anFormat">Output format</label>
+<select id="anFormat">
+<option value="mp3" selected>MP3 (192 kbps, smaller file)</option>
+<option value="wav">WAV (uncompressed, best quality)</option>
+</select></div>
+</div>
+<p class="an-hint">First use downloads the audio engine (about 25 MB, once). Processing happens on your device; nothing is uploaded.</p>
+<div>
+<button id="anRun" type="button" disabled>Remove noise</button>
+<button id="anClear" type="button" class="secondary" disabled>Clear</button>
+</div>
+<div class="an-progress" id="anProgressWrap"><div class="an-progress-bar" id="anProgressBar"></div></div>
+<div class="status" id="anStatus">Choose an audio file to get started. Short voice recordings clean up fastest.</div>
+<div class="an-log" id="anLog"></div>
+<div class="an-result" id="anBeforeWrap" style="display:none">
+<h3>Before (original)</h3>
+<audio id="anBefore" controls preload="metadata"></audio>
+</div>
+<div class="an-result" id="anAfterWrap" style="display:none">
+<h3>After (cleaned)</h3>
+<audio id="anAfter" controls preload="metadata"></audio>
+<div class="an-meta" id="anAfterMeta"></div>
+<a id="anDownload" class="an-dl" href="#" download="cleaned.mp3">Download cleaned audio</a>
+</div>
+</div>
+
+<h2>How to use it</h2>
+<p><strong>Short answer:</strong> choose your recording, keep Medium strength for most voice notes, press <em>Remove noise</em>, compare the before and after players, and download the cleaned MP3 or WAV.</p>
+<h3>Steps</h3>
+<ol>
+<li>Press the file button and pick your recording (a voice note, interview, or lecture clip).</li>
+<li>Check the file name, size, and duration shown under the picker, and play the original once so you remember how the noise sounds.</li>
+<li>Pick a strength: Light for a slight hiss, Medium for everyday fan or room noise, Strong only when the background is loud - Strong can make voices sound softer.</li>
+<li>Choose MP3 for sharing (smaller file) or WAV if you will edit the audio further.</li>
+<li>Press <em>Remove noise</em> and wait for the progress bar. The first run downloads the audio engine once (about 25 MB), so it takes a little longer.</li>
+<li>Play the <em>After</em> player, compare it with <em>Before</em>, and download the cleaned file when it sounds right. Try a different strength and run again if needed.</li>
+</ol>
+<h3>How to verify it worked</h3>
+<p>Play the same quiet moment in both players - for example a pause between sentences. In the cleaned version the hiss or fan hum in that pause should be much quieter, while the voice itself stays clear and at a similar volume. The status box also confirms the output format and size after processing.</p>
+<h3>Example</h3>
+<p>A student records a lecture summary on a phone next to a ceiling fan. With Medium strength the constant fan hum drops away, the voice stays natural, and the cleaned MP3 is small enough to send to classmates on WhatsApp.</p>
+<h3>Limits</h3>
+<p>This tool reduces steady background noise such as hiss, hum, and fan sound. It cannot remove sudden sounds like a door slam, a passing car, or another person talking over the recording, and it cannot restore a voice that was recorded too quietly or clipped. Strong settings can dull high frequencies, so always compare before downloading. Very long files take time and memory in the browser: files over 200 MB may be slow or fail on weaker phones, and files over 500 MB are not accepted here. For best results, record close to the microphone in the quietest spot you can.</p>
+<div class="note"><strong>Privacy:</strong> your audio is processed locally in your browser with an on-device engine. Nothing is uploaded to our servers, and closing the tab discards the file and the result. The only download is the processing engine itself, fetched once from a public CDN.</div>
+<h3>Related guides</h3>
+<ul>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/subtitle-editor-edit-and-fix-srt.html">Subtitle editor - edit and fix SRT subtitles</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/youtube-thumbnail-maker-create-1280x720.html">YouTube thumbnail maker - create 1280x720 thumbnails</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/image-compressor-reduce-photo-size.html">Image compressor - reduce photo size</a></li>
+</ul>
+<p><em>Last updated: December 10, 2026. Tested with MP3 and WAV voice recordings in current Chrome and Firefox on desktop and Android; Light, Medium, and Strong strengths verified with before/after playback.</em></p>
+</div>
+<script>
+(function(){
+/*PURE-BEGIN*/
+function anFilter(strength){
+if(strength==='light')return 'highpass=f=80,afftdn=nr=8:nf=-30';
+if(strength==='strong')return 'highpass=f=80,afftdn=nr=20:nf=-40,lowpass=f=12000';
+return 'highpass=f=80,afftdn=nr=14:nf=-35';
+}
+function anExt(fmt){return fmt==='wav'?'wav':'mp3';}
+function anMime(fmt){return fmt==='wav'?'audio/wav':'audio/mpeg';}
+function anBuildArgs(strength,fmt,inName,outName){
+var f=anExt(fmt);
+var input=inName||'input';
+var output=outName||('cleaned.'+f);
+var args=['-y','-i',input,'-vn','-af',anFilter(strength)];
+if(f==='wav')args=args.concat(['-c:a','pcm_s16le']);
+else args=args.concat(['-c:a','libmp3lame','-b:a','192k']);
+args.push(output);
+return args;
+}
+function anFormatSize(bytes){
+var n=Number(bytes);
+if(!isFinite(n)||n<0)return '0 B';
+if(n<1024)return Math.round(n)+' B';
+if(n<1024*1024)return (n/1024).toFixed(1)+' KB';
+if(n<1024*1024*1024)return (n/(1024*1024)).toFixed(1)+' MB';
+return (n/(1024*1024*1024)).toFixed(2)+' GB';
+}
+function anFormatDuration(sec){
+var s=Number(sec);
+if(!isFinite(s)||s<0)return 'unknown length';
+s=Math.round(s);
+var m=Math.floor(s/60),r=s%60;
+return m+':'+(r<10?'0':'')+r;
+}
+function anCheckSize(bytes){
+var n=Number(bytes);
+if(!isFinite(n)||n<=0)return {ok:false,level:'error',message:'That file looks empty. Choose a different recording.'};
+if(n>500*1024*1024)return {ok:false,level:'error',message:'That file is over 500 MB, which is too large to process safely in a browser tab. Trim it or export a smaller copy first.'};
+if(n>200*1024*1024)return {ok:true,level:'warn',message:'That file is over 200 MB. It may be slow or run out of memory on weaker devices, but you can still try.'};
+return {ok:true,level:'ok',message:''};
+}
+function anInputName(fileName){
+var name=String(fileName||'audio');
+var dot=name.lastIndexOf('.');
+var ext=dot>0?name.slice(dot+1).toLowerCase().replace(/[^a-z0-9]/g,''):'';
+if(!ext||ext.length>5)ext='mp3';
+return 'input.'+ext;
+}
+function anOutputName(fileName,fmt){
+var name=String(fileName||'audio');
+var dot=name.lastIndexOf('.');
+var base=dot>0?name.slice(0,dot):name;
+base=base.replace(/[^\w\- ]+/g,'').trim()||'audio';
+return base+'-cleaned.'+anExt(fmt);
+}
+/*PURE-END*/
+function el(id){return document.getElementById(id);}
+var st=el('anStatus'),meta=el('anMeta'),logBox=el('anLog');
+var fileInput=el('anFile'),runBtn=el('anRun'),clearBtn=el('anClear');
+var progressWrap=el('anProgressWrap'),progressBar=el('anProgressBar');
+var beforeWrap=el('anBeforeWrap'),afterWrap=el('anAfterWrap');
+var beforeAudio=el('anBefore'),afterAudio=el('anAfter');
+var afterMeta=el('anAfterMeta'),dl=el('anDownload');
+var currentFile=null,beforeURL=null,afterURL=null,processing=false,logLines=[];
+function setStatus(ok,msg){st.className='status '+(ok?'ok':'err');st.textContent=msg;}
+function setProgress(p){
+if(p===null||p===undefined){progressWrap.style.display='none';progressBar.style.width='0%';return;}
+progressWrap.style.display='block';
+var pct=Math.max(0,Math.min(100,Math.round(p*100)));
+progressBar.style.width=pct+'%';
+}
+function pushLog(line){
+if(!line)return;
+logLines.push(String(line));
+if(logLines.length>4)logLines.shift();
+logBox.style.display='block';
+logBox.textContent=logLines.join('\n');
+}
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src));};document.head.appendChild(s);});}
+async function getFFmpeg(onProgress,onLog){
+if(window.__flFF)return window.__flFF;
+await loadScript('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js');
+await loadScript('https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js');
+var FFmpeg=window.FFmpegWASM.FFmpeg;var toBlobURL=window.FFmpegUtil.toBlobURL;
+var ff=new FFmpeg();
+ff.on('progress',function(e){if(onProgress)onProgress(e.progress);});
+ff.on('log',function(e){if(onLog)onLog(e.message);});
+await ff.load({coreURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm','application/wasm')});
+window.__flFF=ff;return ff;
+}
+function resetResult(){
+if(afterURL){URL.revokeObjectURL(afterURL);afterURL=null;}
+afterAudio.removeAttribute('src');afterAudio.load();
+afterWrap.style.display='none';afterMeta.textContent='';
+}
+fileInput.addEventListener('change',function(){
+resetResult();logLines=[];logBox.style.display='none';setProgress(null);
+var f=fileInput.files&&fileInput.files[0];
+if(!f){currentFile=null;meta.textContent='No file chosen yet.';runBtn.disabled=true;clearBtn.disabled=true;beforeWrap.style.display='none';return;}
+var check=anCheckSize(f.size);
+if(!check.ok){currentFile=null;meta.textContent='';runBtn.disabled=true;clearBtn.disabled=false;beforeWrap.style.display='none';setStatus(false,check.message);return;}
+currentFile=f;
+if(beforeURL)URL.revokeObjectURL(beforeURL);
+beforeURL=URL.createObjectURL(f);
+beforeAudio.src=beforeURL;
+beforeWrap.style.display='block';
+meta.textContent=f.name+' - '+anFormatSize(f.size)+' - reading duration...';
+runBtn.disabled=false;clearBtn.disabled=false;
+if(check.level==='warn')setStatus(false,check.message+' Press Remove noise when ready.');
+else setStatus(true,'File ready. Pick a strength, then press Remove noise.');
+});
+beforeAudio.addEventListener('loadedmetadata',function(){
+if(!currentFile)return;
+meta.textContent=currentFile.name+' - '+anFormatSize(currentFile.size)+' - duration '+anFormatDuration(beforeAudio.duration);
+});
+beforeAudio.addEventListener('error',function(){
+if(!currentFile)return;
+meta.textContent=currentFile.name+' - '+anFormatSize(currentFile.size)+' - preview not supported for this format in your browser, but cleanup may still work.';
+});
+clearBtn.addEventListener('click',function(){
+if(processing)return;
+fileInput.value='';currentFile=null;resetResult();
+if(beforeURL){URL.revokeObjectURL(beforeURL);beforeURL=null;}
+beforeAudio.removeAttribute('src');beforeAudio.load();beforeWrap.style.display='none';
+meta.textContent='No file chosen yet.';runBtn.disabled=true;clearBtn.disabled=true;
+logLines=[];logBox.style.display='none';setProgress(null);
+setStatus(true,'Cleared. Choose an audio file to start again.');
+});
+runBtn.addEventListener('click',async function(){
+if(processing)return;
+if(!currentFile){setStatus(false,'Choose an audio file first.');return;}
+var check=anCheckSize(currentFile.size);
+if(!check.ok){setStatus(false,check.message);return;}
+var strength=el('anStrength').value,fmt=el('anFormat').value;
+var inName=anInputName(currentFile.name),outName='cleaned.'+anExt(fmt);
+processing=true;runBtn.disabled=true;clearBtn.disabled=true;fileInput.disabled=true;
+resetResult();logLines=[];setProgress(0);
+setStatus(true,'Preparing the audio engine... first use downloads about 25 MB (once).');
+var ff=null;
+try{
+ff=await getFFmpeg(function(p){setProgress(p);if(isFinite(p))setStatus(true,'Removing noise... '+Math.max(0,Math.min(100,Math.round(p*100)))+'%');},pushLog);
+setStatus(true,'Removing noise...');
+await ff.writeFile(inName,await window.FFmpegUtil.fetchFile(currentFile));
+var code=await ff.exec(anBuildArgs(strength,fmt,inName,outName));
+if(code!==0)throw new Error('The audio engine could not process that file (code '+code+'). Try a different file or format, such as MP3 or WAV.');
+var data=await ff.readFile(outName);
+var blob=new Blob([data.buffer],{type:anMime(fmt)});
+if(afterURL)URL.revokeObjectURL(afterURL);
+afterURL=URL.createObjectURL(blob);
+afterAudio.src=afterURL;
+afterWrap.style.display='block';
+var savedName=anOutputName(currentFile.name,fmt);
+dl.href=afterURL;dl.download=savedName;dl.textContent='Download cleaned audio ('+anExt(fmt).toUpperCase()+', '+anFormatSize(blob.size)+')';
+afterMeta.textContent='Cleaned file: '+savedName+' - '+anFormatSize(blob.size)+' - strength: '+strength+'.';
+setProgress(1);
+setStatus(true,'Done. Compare Before and After, then download the cleaned file. If the voice sounds too soft, run again with a lighter strength.');
+}catch(err){
+setProgress(null);
+setStatus(false,'Something went wrong: '+(err&&err.message?err.message:'unknown error')+' Your original file was not changed. Check your connection for the first-run engine download, or try a smaller MP3/WAV file.');
+}finally{
+if(ff){try{await ff.deleteFile(inName);}catch(e){}try{await ff.deleteFile(outName);}catch(e){}}
+processing=false;runBtn.disabled=!currentFile;clearBtn.disabled=!currentFile;fileInput.disabled=false;
+setTimeout(function(){if(!processing)setProgress(null);},1200);
+}
+});
+})();
+</script>

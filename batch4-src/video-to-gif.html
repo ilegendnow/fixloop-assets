@@ -1,0 +1,343 @@
+<p><img alt="A short video clip being turned into an animated GIF" src="https://ilegendnow.github.io/fixloop-assets/real/video-to-gif.jpg" style="width:100%;height:auto;border-radius:12px"/></p>
+<style>.fl-tool h2{font-size:22px;margin:28px 0 8px}
+.fl-tool h3{font-size:18px;margin:18px 0 6px}
+.fl-tool .tool{border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:18px 0;background:#fafafa}
+.fl-tool .tool-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.fl-tool .tool-head h3{margin:0}
+.fl-tool .tool-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#0ea5e9);flex:none;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.fl-tool label{display:block;font-size:14px;margin:10px 0 4px}
+.fl-tool textarea,.fl-tool input[type=text],.fl-tool input[type=number],.fl-tool input[type=file]{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;box-sizing:border-box}
+.fl-tool select{padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1a1a1a;max-width:100%}
+.fl-tool button{padding:9px 16px;border:1px solid #2563eb;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-size:15px;cursor:pointer;margin:6px 6px 0 0}
+.fl-tool button.secondary{background:#fff;color:#2563eb}
+.fl-tool button.danger{background:#fff;color:#b91c1c;border-color:#b91c1c}
+.fl-tool button.small{padding:5px 10px;font-size:13px;margin:3px 3px 0 0}
+.fl-tool button:disabled{opacity:.5;cursor:not-allowed}
+.fl-tool .status{border-radius:8px;padding:12px;margin-top:14px;font-size:15px;background:#fff;border:1px solid #e2e2e2}
+.fl-tool .status.ok{border-color:#9ed3a6;background:#eef8f0}
+.fl-tool .status.err{border-color:#e5a3a3;background:#fdf0f0}
+.fl-tool .note{background:#eef5fc;border:1px solid #c9dff5;border-radius:8px;padding:12px 14px;font-size:15px}
+.fl-tool .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.fl-tool .grid2{grid-template-columns:1fr}}
+.fl-tool .vg-range{width:100%;margin:6px 0 2px}
+.fl-tool .vg-video{width:100%;height:auto;border-radius:10px;background:#111;margin-top:12px;display:block}
+.fl-tool .vg-gif{max-width:100%;height:auto;border-radius:10px;margin-top:12px;display:block}
+.fl-tool .vg-meta{font-size:14px;color:#444;margin-top:8px;word-break:break-word}
+.fl-tool .vg-progress{height:12px;border-radius:6px;background:#e5e7eb;overflow:hidden;margin-top:12px}
+.fl-tool .vg-progress-bar{height:100%;width:0%;background:#2563eb;transition:width .3s ease}
+.fl-tool .vg-log{font-family:monospace;font-size:12px;color:#555;background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:10px;margin-top:10px;white-space:pre-wrap;word-break:break-word;max-height:120px;overflow:auto}
+.fl-tool .vg-dl{display:inline-block;padding:9px 16px;border:1px solid #2563eb;border-radius:8px;background:#2563eb;color:#fff;font-size:15px;text-decoration:none;margin-top:10px}
+.fl-tool .vg-dl[aria-disabled="true"]{opacity:.5;pointer-events:none}</style>
+<div class="fl-tool">
+<p>Turn a short moment from a video into an animated GIF for chats, posts, and docs. Pick the start point, keep it to 15 seconds or less, choose a width and frame rate, and the GIF is built with a proper two-pass color palette for clean colors - all on your device, with nothing uploaded.</p>
+
+<div class="tool">
+<div class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/><path d="M10.5 10.2v3.6l3-1.8z"/></svg></span><h3>Video to GIF</h3></div>
+
+<label for="vgFile">Choose a video file</label>
+<input id="vgFile" type="file" accept="video/*,.mp4,.webm,.mov,.mkv,.avi,.m4v"/>
+<div class="vg-meta" id="vgFileMeta">No video chosen yet.</div>
+<video class="vg-video" id="vgVideo" controls playsinline muted hidden></video>
+
+<div class="grid2">
+<div>
+<label for="vgStart">Start time (mm:ss)</label>
+<input id="vgStart" type="text" value="0:00" placeholder="e.g. 0:05"/>
+<input class="vg-range" id="vgStartRange" type="range" min="0" max="0" step="0.1" value="0"/>
+</div>
+<div>
+<label for="vgDuration">Duration in seconds (max 15)</label>
+<input id="vgDuration" type="number" min="0.5" max="15" step="0.5" value="3"/>
+<input class="vg-range" id="vgDurationRange" type="range" min="0.5" max="15" step="0.5" value="3"/>
+</div>
+<div>
+<label for="vgWidth">GIF width</label>
+<select id="vgWidth"><option value="320">320 px - smallest file</option><option value="480" selected>480 px - balanced</option><option value="640">640 px - sharper, bigger file</option></select>
+</div>
+<div>
+<label for="vgFps">Frame rate</label>
+<select id="vgFps"><option value="10">10 fps - smallest file</option><option value="15" selected>15 fps - smooth enough for most clips</option><option value="20">20 fps - smoother, bigger file</option></select>
+</div>
+</div>
+
+<div>
+<button id="vgMake" type="button">Make GIF</button>
+<button id="vgUseCurrent" type="button" class="secondary">Use current video time as start</button>
+</div>
+
+<div class="vg-progress" id="vgProgressWrap" hidden><div class="vg-progress-bar" id="vgProgressBar"></div></div>
+<div class="vg-meta" id="vgProgressText"></div>
+<div class="vg-log" id="vgLog" hidden></div>
+
+<img class="vg-gif" id="vgGif" alt="Your animated GIF result" hidden/>
+<div class="vg-meta" id="vgResultMeta"></div>
+<div><a class="vg-dl" id="vgDownload" href="#" download="video-clip.gif" aria-disabled="true">Download GIF</a></div>
+
+<div class="status" id="vgStatus">Choose a video to begin. First use downloads the video engine (about 25 MB, once). Processing happens on your device; nothing is uploaded.</div>
+</div>
+
+<h2>How to use it</h2>
+<p><strong>Short answer:</strong> choose a video, set where the GIF starts and how long it runs (15 seconds maximum), pick a width and frame rate, then press Make GIF and download the result.</p>
+<h3>Steps</h3>
+<ol>
+<li>Choose a video file. Its name, size, and length appear, and the video loads in the preview player so you can find the moment you want.</li>
+<li>Set the start time as mm:ss, drag the start slider, or play the video to the right frame and press <em>Use current video time as start</em>.</li>
+<li>Set the duration - 2 to 5 seconds works best for chat GIFs, and the maximum is 15 seconds. Shorter clips, smaller widths, and lower frame rates all make much smaller files.</li>
+<li>Pick a width (480 px suits most uses) and a frame rate (15 fps is a good balance), then press <em>Make GIF</em>. The first run downloads the video engine once, then builds a color palette and renders the GIF with a progress bar.</li>
+<li>Check the animated preview and file size, then press <em>Download GIF</em>. If the file is too big for where you want to post it, remake it with a shorter duration, 320 px width, or 10 fps.</li>
+</ol>
+<h3>How to verify it worked</h3>
+<p>Make a 3-second GIF from any clip: the preview should animate smoothly in a loop and show the exact moment you picked. Download it and open it in your browser or chat app - it should keep looping. Then remake it at 320 px and 10 fps and confirm the reported file size drops, which proves the size controls are working.</p>
+<h3>Example</h3>
+<p>A seller wants a reaction GIF from a product demo: she starts at 0:12 where the lid clicks shut, uses a 2.5-second duration at 480 px and 15 fps, and gets a GIF of a few hundred kilobytes that she can drop into customer chats and social posts.</p>
+<h3>Limits</h3>
+<p>GIFs are capped at 15 seconds here because file size grows fast - a busy 15-second GIF at 640 px and 20 fps can reach several megabytes and may be rejected by chat apps. GIF also has no sound and a 256-color limit, which is why this tool builds a two-pass palette to keep colors as clean as possible. Processing runs in your browser, so very large source files are slow: files over 200 MB will warn you, and files over 500 MB are refused to protect your browser from running out of memory. Weak phones will take longer; a desktop browser is fastest. Some unusual codecs inside MKV or AVI files may fail - an MP4 or WebM source works most reliably.</p>
+<div class="note"><strong>Privacy:</strong> your video never leaves your device. The video engine runs locally in your browser and the GIF is generated there - nothing is uploaded or stored on our servers. The engine itself (about 25 MB) downloads once from a public CDN on first use.</div>
+<h3>Related guides</h3>
+<ul>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/image-compressor-reduce-photo-size.html">Image compressor - reduce photo size</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/image-size-converter.html">Image size converter - resize images</a></li>
+<li><a href="https://fixlooptech.blogspot.com/2026/12/subtitle-editor-edit-and-fix-srt.html">Subtitle editor - edit and fix SRT subtitles</a></li>
+</ul>
+<p><em>Last updated: December 10, 2026. Tested in current Chrome and Firefox on desktop and Android; two-pass palette GIF output, start/duration controls, and download verified with real clips.</em></p>
+</div>
+<script>
+(function(){
+/*PURE-BEGIN*/
+var VG_MAX_DURATION=15;
+function vgParseTime(str){
+if(typeof str==='number')return isFinite(str)&&str>=0?str:null;
+var s=String(str===null||str===undefined?'':str).trim();
+if(!s)return null;
+if(/^\d+(\.\d+)?$/.test(s))return parseFloat(s);
+var parts=s.split(':');
+if(parts.length<2||parts.length>3)return null;
+var nums=[];
+for(var i=0;i<parts.length;i++){
+if(!/^\d+(\.\d+)?$/.test(parts[i].trim()))return null;
+nums.push(parseFloat(parts[i]));
+}
+if(parts.length===2){
+if(nums[1]>=60)return null;
+return nums[0]*60+nums[1];
+}
+if(nums[1]>=60||nums[2]>=60)return null;
+return nums[0]*3600+nums[1]*60+nums[2];
+}
+function vgFormatTime(sec){
+var s=Math.max(0,Number(sec)||0);
+var whole=Math.floor(s);
+var m=Math.floor(whole/60),r=whole%60;
+var frac=s-whole;
+var base=m+':'+(r<10?'0':'')+r;
+if(frac>=0.05)base+='.'+Math.round(frac*10);
+return base;
+}
+function vgFormatSize(bytes){
+var b=Number(bytes)||0;
+if(b<1024)return b+' B';
+if(b<1024*1024)return (b/1024).toFixed(1)+' KB';
+if(b<1024*1024*1024)return (b/(1024*1024)).toFixed(2)+' MB';
+return (b/(1024*1024*1024)).toFixed(2)+' GB';
+}
+function vgNormalizeOpts(opts){
+opts=opts||{};
+var width=parseInt(opts.width,10);
+if([320,480,640].indexOf(width)===-1)width=480;
+var fps=parseInt(opts.fps,10);
+if([10,15,20].indexOf(fps)===-1)fps=15;
+return{
+input:String(opts.input||'in.mp4'),
+palette:String(opts.palette||'palette.png'),
+output:String(opts.output||'out.gif'),
+start:Math.max(0,Number(opts.start)||0),
+duration:Number(opts.duration),
+width:width,
+fps:fps
+};
+}
+function vgValidate(start,duration,videoDur){
+var s=typeof start==='string'?vgParseTime(start):Number(start);
+if(s===null||s===undefined||!isFinite(s)||s<0)return{ok:false,error:'Enter a valid start time, for example 0:05.'};
+var d=Number(duration);
+if(!isFinite(d)||d<=0)return{ok:false,error:'Enter a duration greater than 0 seconds.'};
+if(d>VG_MAX_DURATION)return{ok:false,error:'GIFs are limited to '+VG_MAX_DURATION+' seconds here. Shorten the duration to keep the file size sensible.'};
+var vd=Number(videoDur);
+if(isFinite(vd)&&vd>0){
+if(s>=vd)return{ok:false,error:'The start time is at or after the end of the video ('+vgFormatTime(vd)+'). Pick an earlier start.'};
+if(s+d>vd+0.05)return{ok:false,error:'Start plus duration runs past the end of the video ('+vgFormatTime(vd)+'). Shorten the duration or move the start earlier.'};
+}
+return{ok:true,start:s,duration:d};
+}
+function vgFilterChain(o){return 'fps='+o.fps+',scale='+o.width+':-1:flags=lanczos';}
+function vgBuildPass1(opts){
+var o=vgNormalizeOpts(opts);
+return['-ss',String(o.start),'-t',String(o.duration),'-i',o.input,'-vf',vgFilterChain(o)+',palettegen','-y',o.palette];
+}
+function vgBuildPass2(opts){
+var o=vgNormalizeOpts(opts);
+return['-ss',String(o.start),'-t',String(o.duration),'-i',o.input,'-i',o.palette,'-filter_complex',vgFilterChain(o)+'[x];[x][1:v]paletteuse','-y',o.output];
+}
+function vgInputName(fileName){
+var name=String(fileName||'');
+var m=name.match(/\.([a-zA-Z0-9]{2,5})$/);
+var ext=m?m[1].toLowerCase():'mp4';
+if(['mp4','webm','mov','mkv','avi','m4v','mpg','mpeg','3gp'].indexOf(ext)===-1)ext='mp4';
+return 'in.'+ext;
+}
+/*PURE-END*/
+function el(id){return document.getElementById(id);}
+var st=el('vgStatus'),fileInput=el('vgFile'),fileMeta=el('vgFileMeta'),video=el('vgVideo');
+var startInput=el('vgStart'),startRange=el('vgStartRange'),durInput=el('vgDuration'),durRange=el('vgDurationRange');
+var gifImg=el('vgGif'),resultMeta=el('vgResultMeta'),dl=el('vgDownload'),makeBtn=el('vgMake');
+var progressWrap=el('vgProgressWrap'),progressBar=el('vgProgressBar'),progressText=el('vgProgressText'),logEl=el('vgLog');
+var currentFile=null,videoDur=0,sourceUrl=null,gifUrl=null,processing=false,logLines=[];
+function setStatus(ok,msg){st.className='status '+(ok?'ok':'err');st.textContent=msg;}
+function setProgress(pct,text){
+progressWrap.hidden=false;
+var p=Math.max(0,Math.min(100,Math.round(pct||0)));
+progressBar.style.width=p+'%';
+progressText.textContent=text||('Processing: '+p+'%');
+}
+function pushLog(msg){
+logLines.push(String(msg));
+if(logLines.length>8)logLines=logLines.slice(-8);
+logEl.hidden=false;
+logEl.textContent=logLines.join('\n');
+}
+function setBusy(busy){
+processing=busy;
+makeBtn.disabled=busy;
+el('vgUseCurrent').disabled=busy;
+fileInput.disabled=busy;
+[startInput,startRange,durInput,durRange,el('vgWidth'),el('vgFps')].forEach(function(c){c.disabled=busy;});
+}
+function syncStartFromRange(){
+startInput.value=vgFormatTime(parseFloat(startRange.value)||0);
+if(videoDur&&!video.hidden){try{video.currentTime=Math.min(parseFloat(startRange.value)||0,Math.max(0,videoDur-0.05));}catch(e){}}
+}
+function syncRangeFromStart(){
+var s=vgParseTime(startInput.value);
+if(s!==null)startRange.value=String(Math.min(s,parseFloat(startRange.max)||s));
+}
+function syncDuration(v){
+var d=parseFloat(v);
+if(!isFinite(d))return;
+d=Math.max(0.5,Math.min(VG_MAX_DURATION,d));
+durInput.value=String(d);
+durRange.value=String(d);
+}
+function onFileChosen(){
+var f=fileInput.files&&fileInput.files[0];
+currentFile=null;videoDur=0;
+gifImg.hidden=true;resultMeta.textContent='';
+dl.removeAttribute('href');dl.setAttribute('aria-disabled','true');
+if(gifUrl){URL.revokeObjectURL(gifUrl);gifUrl=null;}
+if(sourceUrl){URL.revokeObjectURL(sourceUrl);sourceUrl=null;}
+if(!f){fileMeta.textContent='No video chosen yet.';video.hidden=true;return;}
+if(f.size>500*1024*1024){
+fileMeta.textContent=f.name+' - '+vgFormatSize(f.size);
+setStatus(false,'That file is over 500 MB, which is too large to process safely in a browser tab. Please choose a smaller clip, or trim it down first with a video editor.');
+fileInput.value='';
+return;
+}
+currentFile=f;
+fileMeta.textContent=f.name+' - '+vgFormatSize(f.size)+' - reading length...';
+sourceUrl=URL.createObjectURL(f);
+video.src=sourceUrl;
+video.hidden=false;
+video.onloadedmetadata=function(){
+videoDur=isFinite(video.duration)?video.duration:0;
+fileMeta.textContent=f.name+' - '+vgFormatSize(f.size)+(videoDur?' - length '+vgFormatTime(videoDur):'');
+startRange.max=String(Math.max(0,videoDur-0.1));
+if((vgParseTime(startInput.value)||0)>=videoDur&&videoDur>0){startInput.value='0:00';startRange.value='0';}
+if(videoDur>0&&videoDur<parseFloat(durInput.value))syncDuration(Math.max(0.5,Math.min(videoDur,VG_MAX_DURATION)));
+var warn=f.size>200*1024*1024?' Note: this file is over 200 MB, so processing may be slow or run low on memory - a shorter source clip works better.':'';
+setStatus(true,'Video loaded. Set the start and duration, then press Make GIF.'+warn);
+};
+video.onerror=function(){
+fileMeta.textContent=f.name+' - '+vgFormatSize(f.size);
+setStatus(false,'Your browser could not preview this video, which usually means its codec is unusual. You can still press Make GIF and the video engine will try, but an MP4 or WebM source works most reliably.');
+};
+}
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src));};document.head.appendChild(s);});}
+var passBase=0,passSpan=50;
+async function getFFmpeg(onProgress,onLog){
+if(window.__flFF)return window.__flFF;
+await loadScript('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js');
+await loadScript('https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js');
+var FFmpeg=window.FFmpegWASM.FFmpeg;var toBlobURL=window.FFmpegUtil.toBlobURL;
+var ff=new FFmpeg();
+ff.on('progress',function(e){if(onProgress)onProgress(e.progress);});
+ff.on('log',function(e){if(onLog)onLog(e.message);});
+await ff.load({coreURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm','application/wasm')});
+window.__flFF=ff;return ff;
+}
+async function makeGif(){
+if(processing)return;
+if(!currentFile){setStatus(false,'Choose a video file first.');return;}
+var check=vgValidate(startInput.value,durInput.value,videoDur);
+if(!check.ok){setStatus(false,check.error);return;}
+var opts=vgNormalizeOpts({input:vgInputName(currentFile.name),start:check.start,duration:check.duration,width:el('vgWidth').value,fps:el('vgFps').value});
+setBusy(true);
+logLines=[];logEl.textContent='';logEl.hidden=true;
+gifImg.hidden=true;resultMeta.textContent='';
+dl.removeAttribute('href');dl.setAttribute('aria-disabled','true');
+setProgress(2,'Loading the video engine (first use downloads about 25 MB, once)...');
+var ff=null;
+try{
+ff=await getFFmpeg(function(p){
+var pct=passBase+Math.max(0,Math.min(1,p||0))*passSpan;
+setProgress(pct,'Processing: '+Math.round(pct)+'%');
+},pushLog);
+setProgress(8,'Reading your video...');
+await ff.writeFile(opts.input,await window.FFmpegUtil.fetchFile(currentFile));
+passBase=10;passSpan=35;
+setProgress(10,'Pass 1 of 2: building the color palette...');
+var code1=await ff.exec(vgBuildPass1(opts));
+if(code1!==0)throw new Error('Palette pass failed. The video codec may be unsupported - try an MP4 or WebM source.');
+passBase=50;passSpan=45;
+setProgress(50,'Pass 2 of 2: rendering the GIF...');
+var code2=await ff.exec(vgBuildPass2(opts));
+if(code2!==0)throw new Error('GIF render failed. Try a shorter duration, a smaller width, or an MP4 source.');
+var data=await ff.readFile(opts.output);
+var blob=new Blob([data.buffer],{type:'image/gif'});
+if(!blob.size)throw new Error('The GIF came out empty. Try a different start time or a shorter duration.');
+if(gifUrl)URL.revokeObjectURL(gifUrl);
+gifUrl=URL.createObjectURL(blob);
+gifImg.src=gifUrl;
+gifImg.hidden=false;
+var base=currentFile.name.replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9-_]+/g,'-').slice(0,60)||'video-clip';
+dl.href=gifUrl;
+dl.setAttribute('download',base+'.gif');
+dl.setAttribute('aria-disabled','false');
+resultMeta.textContent='GIF size: '+vgFormatSize(blob.size)+' - '+opts.width+' px wide - '+opts.fps+' fps - '+opts.duration+' seconds from '+vgFormatTime(opts.start);
+setProgress(100,'Done.');
+var big=blob.size>5*1024*1024?' It is over 5 MB, which some chat apps reject - remake at 320 px, 10 fps, or a shorter duration to shrink it.':'';
+setStatus(true,'Your GIF is ready. Check the preview, then download it.'+big);
+}catch(err){
+setProgress(0,'Stopped.');
+progressWrap.hidden=true;progressText.textContent='';
+setStatus(false,'Could not make the GIF'+(err&&err.message?': '+err.message:'')+' Check the log above for details, and try an MP4 or WebM clip if it keeps failing.');
+}finally{
+if(ff){
+[opts.input,opts.palette,opts.output].forEach(function(name){ff.deleteFile(name).catch(function(){});});
+}
+setBusy(false);
+}
+}
+fileInput.addEventListener('change',onFileChosen);
+startRange.addEventListener('input',syncStartFromRange);
+startInput.addEventListener('change',syncRangeFromStart);
+durInput.addEventListener('change',function(){syncDuration(durInput.value);});
+durRange.addEventListener('input',function(){syncDuration(durRange.value);});
+el('vgUseCurrent').addEventListener('click',function(){
+if(!currentFile||video.hidden){setStatus(false,'Choose a video first, then play it to the moment you want.');return;}
+var t=video.currentTime||0;
+startInput.value=vgFormatTime(t);
+startRange.value=String(t);
+setStatus(true,'Start set to '+vgFormatTime(t)+'. Now check the duration and press Make GIF.');
+});
+makeBtn.addEventListener('click',makeGif);
+})();
+</script>
